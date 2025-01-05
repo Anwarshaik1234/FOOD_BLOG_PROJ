@@ -13,6 +13,7 @@ function Sanjeev() {
             <br/>
 
             <div className="container">
+                <br/><br /><br />
                 <div className="row">
                     <div className="col-lg-4">
                         {/* <img src={imgs} alt="sanjeev" className="img-fluid" /> */}

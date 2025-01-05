@@ -41,7 +41,7 @@ app.get('/getimage',(req,res)=>{
     .catch(err => res.json(err))
 })
 
-mongoose.connect('mongodb+srv://iamvsanup:H4xL4kjQ76snMEsA@driveready.0udnccc.mongodb.net/DriveReady?retryWrites=true&w=majority')
+mongoose.connect('mongodb+srv://iamvsanup:3raLvtJYwOZ0FTVG@driveready.0udnccc.mongodb.net/DriveReady?retryWrites=true&w=majority')
 .then(() => app.listen(5000))
 .then(()=> 
     console.log("Connected to Database & Listening to localhost port 5000")
@@ -72,7 +72,7 @@ function sendEmail(name, userEmail) {
       service: 'gmail',
       auth: {
         user: 'iamvsanup@gmail.com',
-        pass: 'veke ysrf tdyj mrxw'
+        pass: 'qind hkxy dzbi czqm'
       }
     });
   

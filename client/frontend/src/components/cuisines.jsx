@@ -11,7 +11,7 @@ function Cuisines() {
         <div>
             <Navbar/>
             
-            <br/>
+            <br/><br /><br /><br />
             <h1 className="text-center cuisines">CUISINES</h1>
             <br/>
 

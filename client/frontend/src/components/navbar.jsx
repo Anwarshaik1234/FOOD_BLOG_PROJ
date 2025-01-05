@@ -5,7 +5,7 @@ import './styles/navbar.css';
 function Navbar(){
     return(
         <div>
-            <nav className="navbar navbar-expand-lg bar fixed-top sticky-top">
+            <nav className="navbar navbar-expand-lg bar fixed-top">
                 <Link to="/" className="navbar-brand ms-3 fs-3">Svaadisht</Link>
                 <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#btn">
                     <i className='bx bx-menu'></i>

@@ -13,6 +13,7 @@ function Clare() {
             <br/>
 
             <div className="container">
+                <br/><br /><br />
                 <div className="row">
                     <div className="col-lg-4">
                         {/* <img src={imgs} alt="clare" className="img-fluid" /> */}

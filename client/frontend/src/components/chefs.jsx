@@ -11,7 +11,7 @@ function Chefs() {
         <div>
             <Navbar/>
             
-            <br/>
+            <br/><br /><br /><br />
             <h1 className="text-center heading">CHEFS</h1>
             <br/>
 
