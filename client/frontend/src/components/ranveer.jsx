@@ -1,88 +1,125 @@
 import React from "react";
-import { Link } from 'react-router-dom';
-import './styles/chefs.css';
-import './styles/detailings.css';
-import Navbar from "./navbar";
-// import imgs from "../images/food.webp";
+import Navbar from "./navbar.jsx";
+import Footer from "./footer.jsx";
+import BackLink from "./BackLink";
+import "./styles/chefs.css";
+import "./styles/detailings.css";
 
 function Ranveer() {
+
+    const dishes = [
+        {
+            name: "Regional Indian Cuisine",
+            description:
+                "Ranveer Brar showcases the diverse regional cuisines of India, including traditional dishes and cooking styles from North, South, East, and West India."
+        },
+        {
+            name: "Fusion Cooking",
+            description:
+                "He creates innovative fusion dishes by combining traditional Indian flavors, spices, and ingredients with modern international cooking techniques."
+        },
+        {
+            name: "Culinary Innovation",
+            description:
+                "He explores new ingredients, cooking methods, and creative presentations to bring fresh ideas to traditional Indian cuisine."
+        }
+    ];
+
     return (
-        <div>
-            <Navbar/>
+        <div className="indianPage">
 
-            <br/>
+            <Navbar />
 
-            <div className="container">
-                <br/><br /><br />
-                <div className="row">
-                    <div className="col-lg-4">
-                        {/* <img src={imgs} alt="ranveer" className="img-fluid" /> */}
-                        <img src={`http://localhost:5000/details/file_1705230710170.jpg`} alt="ranveer" className="img-fluid" />
+            <header className="indianHeader">
+                <br /><br />
+                <h1>RANVEER BRAR</h1>
+                <p>
+                    Explore the culinary journey and creative cooking style
+                    of renowned Indian chef Ranveer Brar.
+                </p>
+                <BackLink to="/chefs">Back to chefs</BackLink>
+            </header>
+
+            <main className="container indianContainer">
+
+                {/* About the Chef */}
+                <section className="recipeSection">
+
+                    <div className="recipeHeading">
+                        <span>01</span>
+                        <h2>About the Chef</h2>
                     </div>
-                    <div className="col-lg-8">
-                        <h2>Ranveer Brar</h2>
-                        <p>
-                            Ranveer Brar is a renowned Indian chef known for his culinary
-                            expertise and contributions to the world of Indian cuisine.
-                        </p>
-                    </div>
-                </div>
-            </div>
 
-            <br/>
+                    <div className="row align-items-center g-4">
 
-            <div className="container">
-                <div className="row">
-                    <div className="col-lg-12">
+                        <div className="col-lg-5">
+                            <img
+                                src={`${process.env.REACT_APP_API_URL}/details/file_1705230710170.jpg`}
+                                alt="Ranveer Brar"
+                                className="recipeImage"
+                            />
+                        </div>
 
-                        <br/>
-                        <h2 className="heading">Signature Dishes</h2>
-                        <br/>
-                        <p>
-                            Ranveer Brar's culinary expertise extends to a wide range of Indian
-                            dishes, with a special emphasis on:
-                        </p>
+                        <div className="col-lg-7">
+                            <h3>Ranveer Brar</h3>
 
-                        <br/>
-
-                        <ol>
-                            
-                            <li>
-                                <b>Regional Indian Cuisine: </b> He is known for
-                                showcasing the diverse regional cuisines of India, including
-                                dishes from North, South, East, and West India.
-                            </li>
-
-                            <br/>
-
-                            <li>
-                                <b>Fusion Cooking: </b> Ranveer enjoys creating fusion
-                                dishes that combine traditional Indian flavors with a modern twist.
-                            </li>
-
-                            <br/>
-
-                            <li>
-                                <b>Culinary Innovation: </b>  He constantly explores new
-                                ingredients and techniques to push the boundaries of Indian cuisine.
-                            </li>
-
-                        </ol>
+                            <p className="recipeDescription">
+                                Ranveer Brar is a renowned Indian chef,
+                                restaurateur, author, and television
+                                personality known for his culinary expertise
+                                and contributions to Indian cuisine. He is
+                                recognized for exploring India's rich food
+                                traditions and presenting regional recipes
+                                with creativity and modern cooking techniques.
+                            </p>
+                        </div>
 
                     </div>
-                </div>
-            </div>
 
-            <footer className="bg-dark py-5 mt-5">
-                <div className="container text-light text-center">
-                    <p className="display-5 mb-3">Svaadisht</p>
-                    <small className="text-white-50">svaadisht@gmail.com</small>
-                    <br/>
-                    <small className="text-white-50">&copy; Copyright by Tech Mavericks. All right reserved.</small>
-                </div>
-            </footer>
+                </section>
+
+                {/* Signature Dishes */}
+                <section className="recipeSection">
+
+                    <div className="recipeHeading">
+                        <span>02</span>
+                        <h2>Signature Cooking Styles</h2>
+                    </div>
+
+                    <p className="recipeDescription">
+                        Ranveer Brar's culinary expertise extends across
+                        different Indian cuisines, with a special focus on
+                        regional traditions, fusion cooking, and innovation.
+                    </p>
+
+                    <div className="row g-4 recipeDetails">
+
+                        {dishes.map((dish, index) => (
+                            <div className="col-lg-4 col-md-6" key={dish.name}>
+                                <div className="recipeInfo h-100">
+
+                                    <h3>
+                                        0{index + 1}. {dish.name}
+                                    </h3>
+
+                                    <p className="recipeDescription">
+                                        {dish.description}
+                                    </p>
+
+                                </div>
+                            </div>
+                        ))}
+
+                    </div>
+
+                </section>
+
+            </main>
+
+            <Footer />
 
         </div>
-    )
+    );
 }
-export default Ranveer
+
+export default Ranveer;

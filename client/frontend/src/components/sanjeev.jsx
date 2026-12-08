@@ -1,91 +1,111 @@
 import React from "react";
-import { Link } from 'react-router-dom';
-import './styles/chefs.css';
-import './styles/detailings.css';
-import Navbar from "./navbar";
-// import imgs from "../images/food.webp";
+import Navbar from "./navbar.jsx";
+import Footer from "./footer.jsx";
+import BackLink from "./BackLink";
+import "./styles/chefs.css";
+import "./styles/detailings.css";
+
+const dishes = [
+    {
+        name: "Butter Chicken",
+        description:
+            "Butter Chicken is a classic Indian dish featuring tender chicken cooked in a rich, creamy tomato-based gravy. It is loved for its balanced spices and delicious flavor."
+    },
+    {
+        name: "Aloo Paratha",
+        description:
+            "Aloo Paratha is a traditional Indian stuffed bread filled with spiced mashed potatoes. It is a comforting dish commonly served with curd, butter, or pickle."
+    },
+    {
+        name: "Tandoori Chicken",
+        description:
+            "Tandoori Chicken is a popular Indian dish marinated with yogurt and spices, then traditionally cooked in a clay oven to achieve its smoky flavor."
+    }
+];
 
 function Sanjeev() {
     return (
-        <div>
-            <Navbar/>
+        <div className="indianPage">
+            <Navbar />
 
-            <br/>
+            <header className="indianHeader">
+                <br /><br />
+                <h1>SANJEEV KAPOOR</h1>
+                <p>
+                    Discover the journey, culinary achievements, and signature
+                    dishes of one of India's most celebrated chefs.
+                </p>
+                <BackLink to="/chefs">Back to chefs</BackLink>
+            </header>
 
-            <div className="container">
-                <br/><br /><br />
-                <div className="row">
-                    <div className="col-lg-4">
-                        {/* <img src={imgs} alt="sanjeev" className="img-fluid" /> */}
-                        <img src={`http://localhost:5000/details/file_1705230291346.avif`} alt="sanjeev" className="img-fluid" />
+            <main className="container indianContainer">
+
+                {/* Chef Introduction */}
+                <section className="recipeSection">
+                    <div className="recipeHeading">
+                        <span>01</span>
+                        <h2>About the Chef</h2>
                     </div>
-                    <div className="col-lg-8">
-                        <h2>Sanjeev Kapoor</h2>
-                        <p>
-                            Sanjeev Kapoor is a renowned Indian chef and culinary expert. He is often considered one of the most
-                            famous and influential chefs in India. Kapoor is known for his culinary skills, innovative cooking
-                            techniques, and his contribution to popularizing Indian cuisine both in India and internationally.
-                        </p>
+
+                    <div className="row align-items-center g-4">
+                        <div className="col-lg-5">
+                            <img
+                                src={`${process.env.REACT_APP_API_URL}/details/file_1705230291346.avif`}
+                                alt="Sanjeev Kapoor"
+                                className="recipeImage"
+                            />
+                        </div>
+
+                        <div className="col-lg-7">
+                            <h3>Sanjeev Kapoor</h3>
+                            <p className="recipeDescription">
+                                Sanjeev Kapoor is a renowned Indian chef and
+                                culinary expert. He is one of the most famous
+                                and influential chefs in India, known for his
+                                culinary skills, innovative cooking techniques,
+                                and contribution to popularizing Indian cuisine
+                                both nationally and internationally.
+                            </p>
+                        </div>
                     </div>
-                </div>
-            </div>
+                </section>
 
-            <br/>
-
-            <div className="container">
-                <div className="row">
-                    <div className="col-lg-12">
-
-                        <br/>
-                        <h2 className="heading">Signature Dishes</h2>
-                        <br/>
-                        <p>
-                            Sanjeev Kapoor, a renowned Indian chef and television personality, 
-                            has expressed his love for a wide variety of foods over the years. While there isn't a single 
-                            "favorite" food associated with him, he has shared his appreciation for different dishes and ingredients.
-                            Some of the foods he enjoys and the reasons behind his preferences include:
-                        </p>
-
-                        <br/>
-
-                        <ol>
-                            
-                            <li>
-                                <b>Butter Chicken: </b> Sanjeev Kapoor has a special fondness for Butter Chicken, 
-                                a classic Indian dish known for its rich and creamy tomato-based sauce. He appreciates the balance of flavors
-                                in this dish, which combines tender chicken with a velvety sauce.
-                            </li>
-
-                            <br/>
-
-                            <li>
-                                <b>Aloo Paratha: </b> Aloo Paratha is a traditional Indian stuffed bread, often filled with spiced potatoes. 
-                                Kapoor has mentioned that this dish reminds him of home-cooked meals and the comfort of Indian cuisine.
-                            </li>
-
-                            <br/>
-
-                            <li>
-                                <b>Tandoori Chicken: </b>  Tandoori Chicken is another Indian favorite for Sanjeev Kapoor.
-                                The smoky and charred flavors from the tandoor (clay oven) appeal to his taste buds.
-                            </li>
-
-                        </ol>
-
+                {/* Signature Dishes */}
+                <section className="recipeSection">
+                    <div className="recipeHeading">
+                        <span>02</span>
+                        <h2>Signature Dishes</h2>
                     </div>
-                </div>
-            </div>
 
-            <footer className="bg-dark py-5 mt-5">
-                <div className="container text-light text-center">
-                    <p className="display-5 mb-3">Svaadisht</p>
-                    <small className="text-white-50">svaadisht@gmail.com</small>
-                    <br/>
-                    <small className="text-white-50">&copy; Copyright by Tech Mavericks. All right reserved.</small>
-                </div>
-            </footer>
+                    <p className="recipeDescription">
+                        Sanjeev Kapoor is associated with a wide variety of
+                        Indian dishes that celebrate traditional ingredients,
+                        authentic flavors, and creative cooking techniques.
+                        Here are three popular dishes that reflect Indian
+                        culinary traditions.
+                    </p>
 
+                    <div className="row g-4 recipeDetails">
+                        {dishes.map((dish, index) => (
+                            <div className="col-lg-4 col-md-6" key={dish.name}>
+                                <div className="recipeInfo h-100">
+                                    <h3>
+                                        0{index + 1}. {dish.name}
+                                    </h3>
+                                    <p className="recipeDescription">
+                                        {dish.description}
+                                    </p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+            </main>
+
+            <Footer />
         </div>
-    )
+    );
 }
-export default Sanjeev
+
+export default Sanjeev;

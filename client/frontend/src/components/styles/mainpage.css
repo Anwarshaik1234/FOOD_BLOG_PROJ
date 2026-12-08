@@ -1,52 +1,303 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@300;400;500;700&family=Poppins:wght@400;500;600&family=REM&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
-*{
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-    font-family: 'Lato', sans-serif;
-    font-family: 'Open Sans', sans-serif;
-    font-family: 'Poppins', sans-serif;
-    font-family: 'REM', sans-serif;
+    width: 100%;
 }
 
-.bg-img-1{
-    background-image: url('../../images/biodiverse.avif');
+/* Main Page */
+.mainPage {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
 }
 
-.bg-img-2{
-    background-image: url('../../images/International.jpg');
+/* Carousel */
+#mainCarousel {
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
 }
 
-.bg-img-3{
-    background-image: url('../../images/cooking.jpg');
+#mainCarousel .carousel-inner {
+    width: 100%;
+    margin: 0;
+    padding: 0;
 }
 
-.carousel-image{
-    height: 100vh;
+#mainCarousel .carousel-item {
+    height: calc(100vh - 10px);
+    min-height: 560px;
+    margin: 0;
+    padding: 0;
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
-    opacity: 0.9;
+    position: relative;
 }
 
-.col{
-    color: black;
+/* Background Images */
+.bg-img-1 {
+    background-image: url('../../images/biodiverse.avif');
 }
 
-.edit{
+.bg-img-2 {
+    background-image: url('../../images/International.jpg');
+}
+
+.bg-img-3 {
+    background-image: url('../../images/cooking.jpg');
+}
+
+/* Dark Overlay */
+.carousel-overlay {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background-color: rgba(16, 36, 27, 0.58);
+    background-image: url('../../images/food-doodles.svg'), linear-gradient(115deg, rgba(16, 36, 27, 0.88), rgba(16, 36, 27, 0.58) 58%, rgba(16, 36, 27, 0.32));
+    background-size: 480px 360px, cover;
+    background-repeat: repeat, no-repeat;
+    animation: festivalDoodleDrift 46s ease-in-out infinite alternate;
+}
+
+.carousel-overlay::after {
+    position: absolute;
+    z-index: -1;
+    inset: 24px;
+    border: 1px solid rgba(231, 190, 111, 0.32);
+    content: "";
+    pointer-events: none;
+}
+
+/* Carousel Content */
+.carousel-content {
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+    transform: translateZ(0);
+}
+
+.carousel-item.active .carousel-content {
+    animation: softRise 700ms both;
+}
+
+.carousel-subtitle {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid rgba(243, 200, 116, 0.4);
+    border-radius: 999px;
+    background: rgba(20, 38, 29, 0.28);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.8px;
+    color: #f3d28e;
+    margin-bottom: 22px;
+}
+
+.carousel-content h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    margin-bottom: 24px;
+    color: #fff;
+}
+
+.carousel-content p {
+    max-width: 610px;
+    margin: 0 auto 34px;
+    font-size: 16px;
+    line-height: 1.85;
+    color: rgba(255, 253, 248, 0.84);
+}
+
+/* Explore Button */
+.carousel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 30px;
+    background-color: #d9ad5b;
+    color: #21342c;
     text-decoration: none;
-    color : black;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 999px;
+    transition: all 0.3s ease;
 }
 
-.set{
-    margin-top: 250px;
+.carousel-btn:hover {
+    background-color: #f0c977;
+    border-color: #f0c977;
+    color: #21342c;
+    transform: translateY(-3px);
 }
 
-.set-1{
-    color: antiquewhite;
+.carousel-arrow {
+    font-size: 20px;
+    transition: transform 0.3s ease;
 }
 
-.set-2{
-    color: yellow;
+.carousel-btn:hover .carousel-arrow {
+    transform: translateX(5px);
+}
+
+@keyframes festivalDoodleDrift {
+    from {
+        background-position: 0 0, center;
+    }
+    to {
+        background-position: 36px 24px, center;
+    }
+}
+
+/* Indicators */
+#mainCarousel .carousel-indicators {
+    z-index: 5;
+    margin-bottom: 25px;
+}
+
+#mainCarousel .carousel-indicators button {
+    width: 10px !important;
+    height: 10px !important;
+    border-radius: 50%;
+    margin: 0 6px !important;
+}
+
+/* Carousel Controls */
+#mainCarousel .carousel-control-prev,
+#mainCarousel .carousel-control-next {
+    width: 8%;
+    z-index: 5;
+}
+
+/* Remove unwanted spacing below carousel */
+#mainCarousel,
+#mainCarousel .carousel-inner,
+#mainCarousel .carousel-item {
+    margin-bottom: 0 !important;
+}
+
+#mainCarousel + section {
+    margin-top: 0 !important;
+    padding-top: 0;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+
+    #mainCarousel .carousel-item {
+        height: calc(85vh + 60px);
+        min-height: 510px;
+    }
+
+    .carousel-content h1 {
+        font-size: 42px;
+    }
+
+    .carousel-content p {
+        font-size: 16px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+
+    #mainCarousel .carousel-item {
+        height: calc(80vh + 60px);
+        min-height: 480px;
+    }
+
+    .carousel-overlay {
+        padding: 15px;
+    }
+
+    .carousel-overlay::after {
+        inset: 12px;
+    }
+
+    .carousel-content {
+        padding: 10px;
+    }
+
+    .carousel-subtitle {
+        font-size: 11px;
+        letter-spacing: 1.7px;
+        margin-bottom: 15px;
+    }
+
+    .carousel-content h1 {
+        font-size: 30px;
+        line-height: 1.3;
+        margin-bottom: 15px;
+    }
+
+    .carousel-content p {
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 25px;
+    }
+
+    .carousel-btn {
+        padding: 11px 23px;
+        font-size: 14px;
+    }
+
+    #mainCarousel .carousel-control-prev,
+    #mainCarousel .carousel-control-next {
+        width: 10%;
+    }
+
+    #mainCarousel .carousel-indicators {
+        margin-bottom: 15px;
+    }
+}
+
+/* Very Small Screens */
+@media (max-width: 360px) {
+
+    #mainCarousel .carousel-item {
+        min-height: 400px;
+    }
+
+    .carousel-content h1 {
+        font-size: 25px;
+    }
+
+    .carousel-content p {
+        font-size: 13px;
+    }
+
+    .carousel-subtitle {
+        font-size: 10px;
+    }
+}
+
+
+#mainCarousel {
+    margin-bottom: 0 !important;
+}
+
+.mainPage footer {
+    margin-top: 0 !important;
 }

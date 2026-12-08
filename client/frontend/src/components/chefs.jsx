@@ -1,151 +1,126 @@
 import React from "react";
-import { Link } from 'react-router-dom';
-import './styles/chefs.css';
-import './styles/detailings.css';
-import Navbar from "./navbar";
-// import imgs from "../images/food.webp";
+import { Link } from "react-router-dom";
+import "./styles/chefs.css";
+import "./styles/detailings.css";
+import Navbar from "./navbar.jsx";
+import Footer from "./footer.jsx";
 
+const chefs = [
+    {
+        name: "Sanjeev Kapoor",
+        image: "file_1705229617670.webp",
+        description:
+            "Sanjeev Kapoor is an iconic Indian chef who revolutionized Indian cooking with his passion and innovative recipes.",
+        link: "/sanjeev",
+    },
+    {
+        name: "Vikas Khanna",
+        image: "file_1705229691364.webp",
+        description:
+            "Vikas Khanna is a Michelin-starred chef, cookbook author, restaurateur, and humanitarian known worldwide.",
+        link: "/vikas",
+    },
+    {
+        name: "Jamie Oliver",
+        image: "file_1705229784927.webp",
+        description:
+            "Jamie Oliver is a renowned British chef, cookbook author, and advocate for healthier eating.",
+        link: "/jamie",
+    },
+    {
+        name: "Gordon Ramsay",
+        image: "file_1705229852932.webp",
+        description:
+            "Gordon Ramsay is a world-famous chef and television personality known for his culinary expertise.",
+        link: "/gordon",
+    },
+    {
+        name: "Pooja Dhingra",
+        image: "file_1705229924818.webp",
+        description:
+            "Pooja Dhingra is a celebrated Indian pastry chef and entrepreneur known for her expertise in desserts.",
+        link: "/pooja",
+    },
+    {
+        name: "Ranveer Brar",
+        image: "file_1705230015954.avif",
+        description:
+            "Ranveer Brar is a popular Indian chef, television personality, and author known for his creative cooking.",
+        link: "/ranveer",
+    },
+    {
+        name: "Yannick Alléno",
+        image: "file_1705230110160.jpg",
+        description:
+            "Yannick Alléno is a renowned French chef recognized for his innovative techniques and modern French cuisine.",
+        link: "/yannick",
+    },
+    {
+        name: "Clare Smyth",
+        image: "file_1705230208761.webp",
+        description:
+            "Clare Smyth is an acclaimed British chef known for her exceptional cooking and fine-dining experience.",
+        link: "/clare",
+    },
+];
 
 function Chefs() {
     return (
-        <div>
-            <Navbar/>
-            
-            <br/><br /><br /><br />
-            <h1 className="text-center heading">CHEFS</h1>
-            <br/>
+        <div className="chefsPage">
+            <Navbar />
 
-            <div className="container">
-                <div className="row">
-                    <div className="col-lg">
-                        <div className="card cards">
-                            {/* <img src={imgs} className="card-img-top" alt="chefs" /> */}
-                            <img src={`http://localhost:5000/details/file_1705229617670.webp`} className="card-img-top" alt="chefs" />
-                            <div className="card-body">
-                                <h5 className="card-title">Sanjeev Kapoor</h5>
-                                <p className="card-text">
-                                    Sanjeev Kapoor, an iconic chef, revolutionized Indian cooking with passion and innovation.
-                                </p>
-                                <Link to="/sanjeev" className="btn">View</Link>
-                            </div>
-                        </div>
+            <section className="chefsSection">
+                <div className="container">
+                    <br /><br /><br />
+
+                    <div className="chefsHeading">
+                        <h1 className="chefs">OUR CHEFS</h1>
+                        <p>
+                            Meet talented chefs from around the world and
+                            explore their culinary creativity and expertise.
+                        </p>
                     </div>
 
-                    <div className="col-lg">
-                        <div className="card cards">
-                            {/* <img src={imgs} className="card-img-top" alt="chefs" /> */}
-                            <img src={`http://localhost:5000/details/file_1705229691364.webp`} className="card-img-top" alt="chefs" />
-                            <div className="card-body">
-                                <h5 className="card-title">Vikas Khanna</h5>
-                                <p className="card-text">
-                                    Vikas Khanna is Michelin-star chef, cookbook author, and humanitarian with passion and innovation.
-                                </p>
-                                <Link to="/vikas"  className="btn">View</Link>
-                            </div>
-                        </div>
-                    </div>
+                    <div className="row g-4">
+                        {chefs.map((chef) => (
+                            <div
+                                className="col-12 col-sm-6 col-lg-3"
+                                key={chef.name}
+                            >
+                                <div className="card chefCard h-100">
+                                    <img
+                                        src={`${process.env.REACT_APP_API_URL}/details/${chef.image}`}
+                                        className="card-img-top chefImage"
+                                        alt={chef.name}
+                                    />
 
-                    <div className="col-lg">
-                        <div className="card cards">
-                            {/* <img src={imgs} className="card-img-top" alt="chefs" /> */}
-                            <img src={`http://localhost:5000/details/file_1705229784927.webp`} className="card-img-top" alt="chefs" />
-                            <div className="card-body">
-                                <h5 className="card-title">Jamie Oliver</h5>
-                                <p className="card-text">
-                                    Jamie Oliver is a renowned chef, author, and advocate for healthier eating worldwide with passion.
-                                </p>
-                                <Link to="/jamie"  className="btn">View</Link>
-                            </div>
-                        </div>
-                    </div>
+                                    <div className="card-body">
+                                        <h5 className="card-title">
+                                            {chef.name}
+                                        </h5>
 
-                    <div className="col-lg">
-                        <div className="card cards">
-                            {/* <img src={imgs} className="card-img-top" alt="chefs"/> */}
-                            <img src={`http://localhost:5000/details/file_1705229852932.webp`} className="card-img-top" alt="chefs"/>
-                            <div className="card-body">
-                                <h5 className="card-title">Gordon Ramsay</h5>
-                                <p className="card-text">
-                                    Gordon Ramsay, renowned chef and TV personality, elevates culinary excellence worldwide with innovation.
-                                </p>
-                                <Link to="/gordon"  className="btn">View</Link>
+                                        <p className="card-text">
+                                            {chef.description}
+                                        </p>
+
+                                        <Link
+                                            to={chef.link}
+                                            className="btn chefBtn"
+                                        >
+                                            View
+                                        </Link>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
+                        ))}
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <br/><br/>
-
-            <div className="container">
-                <div className="row">
-                    <div className="col-lg">
-                        <div className="card cards">
-                            {/* <img src={imgs} className="card-img-top" alt="chefs" /> */}
-                            <img src={`http://localhost:5000/details/file_1705229924818.webp`} className="card-img-top" alt="chefs" />
-                            <div className="card-body">
-                                <h5 className="card-title">Pooja Dhingra</h5>
-                                <p className="card-text">
-                                    Pooja Dhingra, renowned chef and TV personality, elevates culinary excellence worldwide with innovation.
-                                </p>
-                                <Link to="/pooja"  className="btn">View</Link>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="col-lg">
-                        <div className="card cards">
-                            {/* <img src={imgs} className="card-img-top" alt="chefs" /> */}
-                            <img src={`http://localhost:5000/details/file_1705230015954.avif`} className="card-img-top" alt="chefs" />
-                            <div className="card-body">
-                                <h5 className="card-title">Ranveer Brar</h5>
-                                <p className="card-text">
-                                    Ranveer Brar Michelin-star chef, cookbook author, and humanitarian with passion and innovation.
-                                </p>
-                                <Link to="/ranveer"  className="btn">View</Link>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="col-lg">
-                        <div className="card cards">
-                            {/* <img src={imgs} className="card-img-top" alt="chefs" /> */}
-                            <img src={`http://localhost:5000/details/file_1705230110160.jpg`} className="card-img-top" alt="chefs" />
-                            <div className="card-body">
-                                <h5 className="card-title">Yannick Alleno</h5>
-                                <p className="card-text">
-                                    Yannick Alleno, an iconic chef, revolutionized Indian cooking with passion and innovation.
-                                </p>
-                                <Link to="/yannick"  className="btn">View</Link>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="col-lg">
-                        <div className="card cards">
-                            <img src={`http://localhost:5000/details/file_1705230208761.webp`} className="card-img-top" alt="chefs" />
-                            <div className="card-body">
-                                <h5 className="card-title">Clare Smyth</h5>
-                                <p className="card-text">
-                                    Clare Smyth, a exceptional cook with very vast knowledge of taste and traditional cooking.
-                                </p>
-                                <Link to="/clare"  className="btn">View</Link>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <footer className="bg-dark py-5 mt-5">
-                <div className="container text-light text-center">
-                    <p className="display-5 mb-3">Svaadisht</p>
-                    <small className="text-white-50">svaadisht@gmail.com</small>
-                    <br/>
-                    <small className="text-white-50">&copy; Copyright by Tech Mavericks. All right reserved.</small>
-                </div>
-            </footer>
-
-        </div>   
-    )
+            <Footer />
+        </div>
+    );
 }
-export default Chefs
+
+export default Chefs;
+

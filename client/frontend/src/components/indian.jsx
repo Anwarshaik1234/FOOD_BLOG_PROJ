@@ -1,105 +1,192 @@
 import React from "react";
-import Navbar from "./navbar";
-import './styles/cuisines.css';
-import './styles/detailings.css';
-// import imgs from '../images/food.webp';
+import Navbar from "./navbar.jsx";
+import Footer from "./footer.jsx";
+import BackLink from "./BackLink";
+import "./styles/detailings.css";
+import "./styles/cuisines.css";
+import RecipeActions from "./RecipeActions";
+import { getRecipeMetadata, recipeIdFor } from "./recipeMetadata";
+
+export const recipes = [
+    {
+        name: "Chicken Biryani",
+        image: `${process.env.REACT_APP_API_URL}/details/file_1705228288285.jpg`,
+        description:
+            "Chicken Biryani is a popular Indian rice dish prepared with aromatic basmati rice, tender chicken, fresh herbs, and traditional spices. It is especially popular for its rich flavor and fragrant layers.",
+        ingredients: [
+            "2 cups basmati rice",
+            "500g chicken pieces",
+            "2 sliced onions",
+            "2 chopped tomatoes",
+            "1/2 cup plain yogurt",
+            "2 tablespoons ginger-garlic paste",
+            "Biryani masala and whole spices",
+            "Fresh mint and coriander leaves",
+            "Saffron milk and ghee",
+            "Salt to taste",
+        ],
+        steps: [
+            "Wash and soak the basmati rice for 30 minutes.",
+            "Marinate chicken with yogurt, ginger-garlic paste, salt, and biryani masala.",
+            "Fry sliced onions in ghee until golden brown.",
+            "Add tomatoes and marinated chicken. Cook until the chicken is partially done.",
+            "Cook rice separately until it is about 70% done.",
+            "Layer the rice over the chicken. Add mint, coriander, fried onions, and saffron milk.",
+            "Cover and cook on low heat for 20–25 minutes.",
+            "Serve hot with raita or salad.",
+        ],
+        video: "https://www.youtube.com/embed/95BCU1n268w",
+    },
+    {
+        name: "Butter Chicken",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/ButterChicken.jpg",
+        description:
+            "Butter Chicken, also known as Murgh Makhani, is a popular North Indian dish. It consists of tender chicken cooked in a creamy tomato-based gravy with butter and aromatic spices. It is commonly served with naan or rice.",
+        ingredients: [
+            "500g boneless chicken",
+            "1 cup tomato puree",
+            "1/2 cup fresh cream",
+            "2 tablespoons butter",
+            "1/2 cup plain yogurt",
+            "1 tablespoon ginger-garlic paste",
+            "1 teaspoon red chilli powder",
+            "1 teaspoon garam masala",
+            "1 teaspoon kasuri methi",
+            "Salt to taste",
+        ],
+        steps: [
+            "Mix chicken with yogurt, ginger-garlic paste, chilli powder, and salt.",
+            "Allow the chicken to marinate for at least 30 minutes.",
+            "Cook the marinated chicken in a pan until fully cooked.",
+            "Heat butter in another pan and add tomato puree.",
+            "Add garam masala, chilli powder, and salt. Cook until the gravy thickens.",
+            "Add cream and kasuri methi to the gravy.",
+            "Add the cooked chicken and simmer for 5–10 minutes.",
+            "Serve hot with naan, roti, or steamed rice.",
+        ],
+        video: "https://www.youtube.com/embed/E9bSLVgw0qI",
+    },
+    {
+        name: "Masala Dosa",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Masala_Dosa_or_Dosai.JPG",
+        description:
+            "Masala Dosa is a famous South Indian breakfast dish made with a crispy fermented rice and lentil crepe filled with spiced mashed potatoes. It is traditionally served with coconut chutney and hot sambar.",
+        ingredients: [
+            "2 cups dosa batter",
+            "3 boiled potatoes",
+            "1 sliced onion",
+            "2 green chillies",
+            "1/2 teaspoon mustard seeds",
+            "1/2 teaspoon turmeric powder",
+            "A few curry leaves",
+            "2 tablespoons oil",
+            "Fresh coriander leaves",
+            "Salt to taste",
+        ],
+        steps: [
+            "Boil and mash the potatoes.",
+            "Heat oil in a pan and add mustard seeds and curry leaves.",
+            "Add sliced onions and green chillies. Cook until the onions soften.",
+            "Add turmeric powder, salt, and mashed potatoes.",
+            "Mix well and cook for a few minutes. Add coriander leaves.",
+            "Heat a dosa pan and spread a ladle of batter into a thin circle.",
+            "Drizzle a little oil and cook until the dosa becomes golden and crispy.",
+            "Place the potato masala in the centre and fold the dosa.",
+            "Serve hot with coconut chutney and sambar.",
+        ],
+        video: "https://www.youtube.com/embed/J75VQSxOtdo",
+    },
+];
 
 function Indian() {
-    return(
-        <div>
-            <Navbar/>
-            
-            <br/>
-            <h1 className="text-center heading">INDIAN</h1>
-            <br/>
+    return (
+        <div className="indianPage">
+            <Navbar />
 
-            <div className="container">
-                <div className="row">
-                    <div className="col-lg-4">
-                        {/* <img src={imgs} alt="indian" className="img-fluid"/> */}
-                        <img src={`http://localhost:5000/details/file_1705228288285.jpg`} alt="indian" className="img-fluid"/>
-                    </div>
-                    <div className="col-lg-8">
-                        <h2>Biryani</h2>
-                        <p>
-                            Biryani is a beloved South Asian dish known for its aromatic spices, fragrant rice, and tender meat or vegetables.
-                            It's a wholesome, one-pot meal that has many regional variations, each with its unique flavors and cooking techniques.
-                            Biryani is not just food; it's an experience, a celebration of flavors, and a dish that has stood the test of time.
-                            Over time, biryani became a symbol of celebration, an expression of love, and a connection to the rich culinary heritage of the land. 
-                            It was no longer just a dish; it was a testament to the magic that could be woven in the kitchen.
-                            The tale of Parvati's biryani reminds us that food is more than sustenance; it's a journey of taste and tradition.
-                            It has the power to transcend generations, unite people, and create memories that linger like the aroma of a well-cooked biryani.
-                        </p>
-                    </div>
-                </div>
+            <header className="indianHeader">
+                <br /><br />
+                <h1>INDIAN CUISINE</h1>
+                <p>
+                    Discover the rich flavours, traditional recipes, and
+                    delicious dishes of India.
+                </p>
+                <BackLink to="/cuisines">Back to cuisines</BackLink>
+            </header>
 
-                <br/><br/>
+            <main className="container indianContainer">
+                {recipes.map((recipe, index) => (
+                    <section className="recipeSection" id={recipeIdFor("Indian", recipe.name)} key={recipe.name}>
+                        <div className="recipeHeading">
+                            <span>0{index + 1}</span>
+                            <h2>{recipe.name}</h2>
+                        </div>
+                        <RecipeActions
+                            recipeId={recipeIdFor("Indian", recipe.name)}
+                            recipe={getRecipeMetadata(recipe.name)}
+                        />
 
-                <div className="col-lg-12">
-                    <br/>
-                    <h2>Procedure</h2>
-                    <br/>
-                    <p>
-                        While there are many variations, here's a general method to prepare a simple Chicken Biryani:
-                        <br/><br/>
-                        <h5>Ingredients:</h5>
-                        <br/>
+                        <div className="row align-items-center g-4">
+                            <div className="col-lg-5">
+                                <img
+                                    src={recipe.image}
+                                    alt={recipe.name}
+                                    className="recipeImage"
+                                />
+                            </div>
 
-                        <ol>
-                            <li>2 cups of basmati rice</li>
-                            <li>500g chicken pieces (or any meat or vegetables of your choice)</li>
-                            <li>2 onions, thinly sliced</li>
-                            <li>2 tomatoes, chopped</li>
-                            <li>1/2 cup plain yogurt</li>
-                            <li>2 tablespoons ginger-garlic paste</li>
-                            <li>Biryani spice mix (or create your own blend with cumin, coriander, cardamom, and more)</li>
-                            <li>Saffron strands (soaked in warm milk)</li>
-                            <li>Ghee (clarified butter) or cooking oil</li>
-                            <li>Fresh coriander and mint leaves</li>
-                            <li>Salt to taste</li>
-                        </ol>
+                            <div className="col-lg-7">
+                                <h3>About the Dish</h3>
+                                <p className="recipeDescription">
+                                    {recipe.description}
+                                </p>
+                            </div>
+                        </div>
 
-                        <br/>
-                        <h5>Instructions:</h5>
-                        <br/>
+                        <div className="row g-4 recipeDetails">
+                            <div className="col-lg-5">
+                                <div className="recipeInfo">
+                                    <h3>Ingredients</h3>
+                                    <ul>
+                                        {recipe.ingredients.map((item) => (
+                                            <li key={item}>{item}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </div>
 
-                        <ol>
-                            <li>Marinate the Meat (or Vegetables): Mix the meat or vegetables with yogurt, ginger-garlic paste, and a portion of your biryani spice mix. Allow it to marinate for at least 30 minutes.</li>
-                            <li>Prepare the Rice: Wash the rice and soak it for 30 minutes. Cook it until it's about 70% done. Drain and set aside.</li>
-                            <li>Fry Onions: Heat ghee or oil in a large, heavy-bottomed pan. Add the sliced onions and fry until they're golden brown and crispy. Remove some for garnish.</li>
-                            <li>Layer the Biryani: In the same pan, add the marinated meat or vegetables. Cook for a few minutes until the meat changes color. Then, layer it with partially cooked rice. Sprinkle saffron milk, fried onions, and fresh mint and coriander leaves between the layers.</li>
-                            <li>Dum Cooking: Cover the pan with a tight-fitting lid or seal it with dough to trap the steam. Cook on low heat (dum) for 20-25 minutes. This allows the flavors to meld.</li>
-                            <li>Serve: Once done, gently fluff the biryani with a fork, mixing the layers. Serve hot with raita (yogurt sauce) or a cooling salad.</li>
-                        </ol>
+                            <div className="col-lg-7">
+                                <div className="recipeInfo">
+                                    <h3>Preparation Method</h3>
+                                    <ol>
+                                        {recipe.steps.map((step, i) => (
+                                            <li key={i}>{step}</li>
+                                        ))}
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
 
-                        <p>
-                            Biryani is more than just a dish, it's a culinary journey filled with rich flavors and heritage. 
-                            Experiment with different types and enjoy this iconic South Asian dish!
-                        </p>
-                    </p>
-                </div>
-            </div>
+                        {recipe.video && (
+                            <div className="recipeVideo">
+                                <h3>Watch the {recipe.name} Recipe</h3>
 
-            <br/>
+                                <div className="videoWrapper">
+                                    <iframe
+                                        src={recipe.video}
+                                        title={`${recipe.name} Recipe`}
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        allowFullScreen
+                                    ></iframe>
+                                </div>
+                            </div>
+                        )}
+                    </section>
+                ))}
+            </main>
 
-            <div className="container">
-                <div class="videoStyle">
-                    <iframe 
-                    src="https://www.youtube.com/embed/95BCU1n268w" className="video"
-                    frameborder="0" allowFullScreen width="50%" height="315"></iframe>
-                </div>
-            </div>
-
-            <footer className="bg-dark py-5 mt-5">
-                <div className="container text-light text-center">
-                    <p className="display-5 mb-3">Svaadisht</p>
-                    <small className="text-white-50">svaadisht@gmail.com</small>
-                    <br/>
-                    <small className="text-white-50">&copy; Copyright by Tech Mavericks. All right reserved.</small>
-                </div>
-            </footer>
-
+            <Footer />
         </div>
-    )
+    );
 }
-export default Indian
+
+export default Indian;

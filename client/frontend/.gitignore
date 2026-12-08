@@ -18,6 +18,12 @@
 .env.test.local
 .env.production.local
 
+# env files
+.env
+server/.env
+client/.env
+client/frontend/.env
+
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

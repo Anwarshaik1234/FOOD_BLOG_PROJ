@@ -1,89 +1,116 @@
 import React from "react";
-import { Link } from 'react-router-dom';
-import './styles/chefs.css';
-import Navbar from "./navbar";
-// import imgs from "../images/food.webp";
+import Navbar from "./navbar.jsx";
+import Footer from "./footer.jsx";
+import BackLink from "./BackLink";
+import "./styles/chefs.css";
+import "./styles/detailings.css";
 
-function Jamie(){
+const dishes = [
+    {
+        name: "Italian Cuisine",
+        description:
+            "Jamie Oliver has a deep appreciation for Italian food, particularly pasta, risotto, and wood-fired pizza. He emphasizes using fresh, high-quality ingredients to create delicious meals."
+    },
+    {
+        name: "Fresh Seafood",
+        description:
+            "Jamie Oliver enjoys fresh seafood such as fish and shellfish, prepared with simple seasonings, herbs, and fresh ingredients to enhance their natural flavors."
+    },
+    {
+        name: "Seasonal Vegetables",
+        description:
+            "Jamie Oliver encourages incorporating vegetables into everyday meals. He creates colorful and nutritious dishes using fresh, seasonal vegetables and healthy cooking techniques."
+    }
+];
+
+function Jamie() {
     return (
-        <div>
-            <Navbar/>
+        <div className="indianPage">
+            <Navbar />
 
-            <br/>
+            <header className="indianHeader">
+                <br /><br />
+                <h1>JAMIE OLIVER</h1>
+                <p>
+                    Explore the culinary journey, cooking philosophy, and
+                    signature food interests of renowned British chef Jamie Oliver.
+                </p>
+                <BackLink to="/chefs">Back to chefs</BackLink>
+            </header>
 
-            <div className="container">
-                <br/><br /><br />
-                <div className="row">
-                    <div className="col-lg-4">
-                        {/* <img src={imgs} alt="jamie" className="img-fluid" /> */}
-                        <img src={`http://localhost:5000/details/file_1705230509012.avif`} alt="jamie" className="img-fluid" />
+            <main className="container indianContainer">
+
+                {/* Chef Introduction */}
+                <section className="recipeSection">
+                    <div className="recipeHeading">
+                        <span>01</span>
+                        <h2>About the Chef</h2>
                     </div>
-                    <div className="col-lg-8">
-                        <h2>Jamie Oliver</h2>
-                        <p>
-                            Jamie Oliver is a renowned British chef, restaurateur, cookbook author, and television personality. 
-                            He is known for his dedication to making cooking and
-                            good food accessible to everyone and for advocating for healthier eating habits.
-                        </p>
+
+                    <div className="row align-items-center g-4">
+                        <div className="col-lg-5">
+                            <img
+                                src={`${process.env.REACT_APP_API_URL}/details/file_1705230509012.avif`}
+                                alt="Jamie Oliver"
+                                className="recipeImage"
+                            />
+                        </div>
+
+                        <div className="col-lg-7">
+                            <h3>Jamie Oliver</h3>
+                            <p className="recipeDescription">
+                                Jamie Oliver is a renowned British chef,
+                                restaurateur, cookbook author, and television
+                                personality. He is known for making cooking
+                                accessible to everyone and promoting healthier
+                                eating habits. His cooking philosophy focuses
+                                on fresh ingredients, simple recipes, and
+                                nutritious meals.
+                            </p>
+                        </div>
                     </div>
-                </div>
-            </div>
+                </section>
 
-            <br/>
-
-            <div className="container">
-                <div className="row">
-                    <div className="col-lg-12">
-
-                        <br/>
-                        <h2 className="heading">Signature Dishes</h2>
-                        <br/>
-                        <p>
-                            Jamie Oliver is known for his passion for fresh, seasonal ingredients and for creating dishes 
-                            that are both delicious and nutritious. While he doesn't have a single favorite food, he has expressed a love for simple,
-                            well-prepared dishes that celebrate the natural flavors of ingredients.
-                            Some of the foods and cuisines he enjoys include:
-                        </p>
-
-                        <br/>
-
-                        <ol>
-                            
-                            <li>
-                                <b>Italian Cuisine: </b> Oliver has a deep affection for Italian food, particularly dishes like pasta, risotto, and wood-fired pizza. 
-                                He often emphasizes the importance of using high-quality ingredients in Italian cooking.
-                            </li>
-
-                            <br/>
-
-                            <li>
-                                <b>Fresh Seafood: </b> Given his British background,
-                                Oliver enjoys fresh seafood, such as fish and shellfish, prepared with simple and flavorful seasonings.
-                            </li>
-
-                            <br/>
-
-                            <li>
-                                <b>Vegetables: </b> He is a strong advocate for incorporating more vegetables into meals.
-                                Dishes that highlight seasonal vegetables are among his favorites.
-                            </li>
-
-                        </ol>
-
+                {/* Signature Dishes */}
+                <section className="recipeSection">
+                    <div className="recipeHeading">
+                        <span>02</span>
+                        <h2>Signature Food Interests</h2>
                     </div>
-                </div>
-            </div>
 
-            <footer className="bg-dark py-5 mt-5">
-                <div className="container text-light text-center">
-                    <p className="display-5 mb-3">Svaadisht</p>
-                    <small className="text-white-50">svaadisht@gmail.com</small>
-                    <br/>
-                    <small className="text-white-50">&copy; Copyright by Tech Mavericks. All right reserved.</small>
-                </div>
-            </footer>
+                    <p className="recipeDescription">
+                        Jamie Oliver is passionate about fresh, seasonal
+                        ingredients and creating dishes that are both
+                        delicious and nutritious. He appreciates simple
+                        cooking methods that bring out the natural flavors
+                        of ingredients.
+                    </p>
 
+                    <div className="row g-4 recipeDetails">
+                        {dishes.map((dish, index) => (
+                            <div
+                                className="col-lg-4 col-md-6"
+                                key={dish.name}
+                            >
+                                <div className="recipeInfo h-100">
+                                    <h3>
+                                        0{index + 1}. {dish.name}
+                                    </h3>
+
+                                    <p className="recipeDescription">
+                                        {dish.description}
+                                    </p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+            </main>
+
+            <Footer />
         </div>
-    )
+    );
 }
-export default Jamie
+
+export default Jamie;

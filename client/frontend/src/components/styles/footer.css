@@ -1,0 +1,78 @@
+
+/* Footer */
+.svaadishtFooter {
+    width: 100%;
+    margin: 0;
+    padding: 45px 20px 25px;
+    background-color: #fff1e9;
+    border-top: 1px solid #f3dfd4;
+}
+
+/* Footer Content */
+.footerContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Logo */
+.footerLogo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #E25E3E;
+    margin-bottom: 10px;
+}
+
+/* Tagline */
+.footerTagline {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+/* Divider */
+.footerDivider {
+    width: 70px;
+    height: 3px;
+    background-color: #E25E3E;
+    margin: 0 auto 20px;
+    border-radius: 5px;
+}
+
+/* Copyright */
+.footerCopyright {
+    display: block;
+    font-size: 13px;
+    color: #777;
+}
+
+.footerCopyright b {
+    color: #E25E3E;
+}
+
+/* Hover */
+.footerLogo:hover {
+    color: #52D3D8;
+    transition: 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .svaadishtFooter {
+        padding: 35px 15px 20px;
+    }
+
+    .footerLogo {
+        font-size: 30px;
+    }
+
+    .footerTagline {
+        font-size: 13px;
+    }
+
+    .footerCopyright {
+        font-size: 12px;
+    }
+}

@@ -1,13 +1,323 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --color-ink: #21342c;
+  --color-muted: #6d786f;
+  --color-paper: #f7f2e8;
+  --color-surface: #fffdf8;
+  --color-accent: #b94e35;
+  --color-accent-hover: #9f3c29;
+  --color-highlight: #e2ad4e;
+  --color-herb: #637a4d;
+  --color-berry: #82505a;
+  --color-border: rgba(33, 52, 44, 0.12);
+  --shadow-card: 0 16px 38px rgba(33, 52, 44, 0.1);
+  --ease-out: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  transition: color 180ms var(--ease-out);
+}
+
+::selection {
+  background: rgba(201, 91, 61, 0.18);
+  color: var(--color-ink);
+}
+
+.App {
+  color: var(--color-ink);
+}
+
+.App h1,
+.App h2,
+.App h3,
+.App h4,
+.App .navbar-brand,
+.App .footerLogo {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--color-ink);
+}
+
+.App .btn,
+.App .button,
+.App .enterBtn,
+.App .cuisineBtn,
+.App .chefBtn,
+.App .reviewSubmitBtn,
+.App .uploadBtn,
+.App .adminBtn,
+.App .carousel-btn {
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #fffdf8;
+  font-weight: 600;
+  box-shadow: 0 7px 18px rgba(185, 78, 53, 0.2);
+  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), background-color 220ms var(--ease-out), border-color 220ms var(--ease-out), color 220ms var(--ease-out);
+}
+
+.App .btn:hover,
+.App .button:hover,
+.App .enterBtn:hover,
+.App .cuisineBtn:hover,
+.App .chefBtn:hover,
+.App .reviewSubmitBtn:hover,
+.App .uploadBtn:hover,
+.App .adminBtn:hover,
+.App .carousel-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent-hover);
+  background: var(--color-accent-hover);
+  color: #fffdf9;
+  box-shadow: 0 11px 26px rgba(159, 60, 41, 0.26);
+}
+
+.App .cardDesign,
+.App .cuisineCard,
+.App .chefCard,
+.App .recipeSearchCard,
+.App .aboutCard,
+.App .viewsCard,
+.App .uploadCard,
+.App .adminCard,
+.App .recipeSection {
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out), border-color 260ms var(--ease-out);
+}
+
+.App .cardDesign:hover,
+.App .cuisineCard:hover,
+.App .chefCard:hover,
+.App .recipeSearchCard:hover,
+.App .adminCard:hover {
+  transform: perspective(900px) translateY(-7px) rotateX(1deg) scale(1.012);
+  border-color: rgba(185, 78, 53, 0.28);
+  box-shadow: 0 26px 52px rgba(33, 52, 44, 0.2);
+}
+
+.App .cuisineCard,
+.App .chefCard {
+  border-top: 3px solid var(--color-highlight);
+}
+
+.App .cuisinesSection .row > :nth-child(3n + 2) .cuisineCard,
+.App .chefsSection .row > :nth-child(3n + 2) .chefCard {
+  border-top-color: var(--color-herb);
+}
+
+.App .cuisinesSection .row > :nth-child(3n) .cuisineCard,
+.App .chefsSection .row > :nth-child(3n) .chefCard {
+  border-top-color: var(--color-berry);
+}
+
+.App .cuisinesSection,
+.App .chefsSection,
+.App .aboutPage,
+.App .viewsPage,
+.App .uploadPage,
+.App .adminPage,
+.App .indianPage {
+  background-color: var(--color-paper);
+  background-image: url('./images/food-doodles.svg'), radial-gradient(ellipse at 10% 5%, rgba(226, 173, 78, 0.11), transparent 34%), radial-gradient(ellipse at 90% 30%, rgba(99, 122, 77, 0.08), transparent 32%);
+  background-position: center top, center, center;
+  background-size: 480px 360px, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat;
+  animation: doodleDrift 48s ease-in-out infinite alternate;
+}
+
+.App .aboutHeader,
+.App .viewsHeader,
+.App .uploadHeader,
+.App .adminHeader {
+  background: linear-gradient(115deg, #f1e4c9, #f6eee0 58%, #e8eee1);
+}
+
+.App .cuisineBtn,
+.App .chefBtn {
+  box-shadow: 0 7px 18px rgba(185, 78, 53, 0.17);
+}
+
+.App .cardDesign img,
+.App .cuisineImage,
+.App .chefImage,
+.App .recipeSearchImage {
+  transition: transform 500ms var(--ease-out);
+}
+
+.App .cardDesign:hover img,
+.App .cuisineCard:hover .cuisineImage,
+.App .chefCard:hover .chefImage,
+.App .recipeSearchCard:hover .recipeSearchImage {
+  transform: scale(1.075);
+  filter: saturate(1.08);
+}
+
+.App .cardDesign,
+.App .cuisineCard,
+.App .chefCard,
+.App .recipeSearchCard,
+.App .aboutCard,
+.App .adminCard,
+.App .viewsCard {
+  animation: cardReveal 720ms var(--ease-out) backwards;
+  transform-origin: center bottom;
+}
+
+.App .cuisinesSection .row > :nth-child(2) .cuisineCard,
+.App .chefsSection .row > :nth-child(2) .chefCard,
+.App .homePage .row > :nth-child(2) .cardDesign {
+  animation-delay: 80ms;
+}
+
+.App .cuisinesSection .row > :nth-child(3) .cuisineCard,
+.App .chefsSection .row > :nth-child(3) .chefCard,
+.App .homePage .row > :nth-child(3) .cardDesign {
+  animation-delay: 160ms;
+}
+
+.App .cuisinesSection .row > :nth-child(4) .cuisineCard,
+.App .chefsSection .row > :nth-child(4) .chefCard {
+  animation-delay: 240ms;
+}
+
+.App .cuisinesSection .row > :nth-child(5) .cuisineCard,
+.App .chefsSection .row > :nth-child(5) .chefCard {
+  animation-delay: 320ms;
+}
+
+.App .reviewForm input:focus,
+.App .reviewForm textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(185, 78, 53, 0.14);
+}
+
+.App .svaadishtFooter {
+  border-top: 1px solid rgba(217, 173, 91, 0.28);
+  background: #1d3329;
+  color: #f7f2e8;
+}
+
+.App .footerLogo,
+.App .footerCopyright b {
+  color: var(--color-highlight);
+}
+
+.App .footerTagline,
+.App .footerCopyright {
+  color: rgba(247, 242, 232, 0.7);
+}
+
+.App .footerDivider {
+  background: var(--color-highlight);
+}
+
+.App .footerLogo:hover {
+  color: #f3d28e;
+}
+
+.App :focus-visible {
+  outline: 3px solid rgba(217, 173, 91, 0.8);
+  outline-offset: 3px;
+}
+
+.homePage > .container-fluid:not(.box):nth-of-type(odd) {
+  background-color: #f1e8d7;
+  background-image: url('./images/food-doodles.svg'), linear-gradient(135deg, #f1e8d7, #f7f1e7 65%, #f3eadb);
+  background-size: 480px 360px, cover;
+  background-repeat: repeat, no-repeat;
+  animation: sectionDoodleDrift 48s ease-in-out infinite alternate;
+}
+
+.homePage > .container-fluid:not(.box):nth-of-type(even) {
+  background-color: #f8f4eb;
+  background-image: url('./images/food-doodles.svg'), linear-gradient(115deg, #f8f4eb, #edf0e7);
+  background-size: 480px 360px, cover;
+  background-repeat: repeat, no-repeat;
+  animation: sectionDoodleDrift 48s ease-in-out infinite alternate;
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(24px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes doodleDrift {
+  from {
+    background-position: 0 0, center, center;
+  }
+  to {
+    background-position: 36px 24px, center, center;
+  }
+}
+
+@keyframes sectionDoodleDrift {
+  from {
+    background-position: 0 0, center;
+  }
+  to {
+    background-position: 34px 22px, center;
+  }
+}
+
+@keyframes softRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,0 +1,310 @@
+/* Main About Page */
+.aboutPage {
+    background-color: #fffaf6;
+    min-height: 100vh;
+}
+
+/* Page Header */
+.aboutHeader {
+    text-align: center;
+    padding: 55px 20px 45px;
+    background-color: #fff1e9;
+}
+
+.aboutHeader h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 12px;
+}
+
+.aboutHeader p {
+    font-size: 16px;
+    color: #777;
+    margin-bottom: 0;
+}
+
+/* Main Container */
+.aboutContainer {
+    padding-top: 55px;
+    padding-bottom: 65px;
+}
+
+/* Our Story */
+.aboutStory {
+    margin-bottom: 65px;
+}
+
+.aboutStoryContent {
+    padding: 20px 25px;
+}
+
+.aboutLabel {
+    display: inline-block;
+    color: #E25E3E;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.aboutStoryContent h2 {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.aboutStoryContent p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #666;
+    margin-bottom: 14px;
+}
+
+/* Logo */
+.aboutLogoBox {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.aboutLogo {
+    width: 100%;
+    max-width: 350px;
+    height: 280px;
+    object-fit: contain;
+}
+
+/* Review and Video Sections */
+.aboutFeatures {
+    margin-top: 30px;
+}
+
+.aboutCard {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+}
+
+.aboutCard h2 {
+    font-size: 25px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 12px;
+}
+
+.aboutCardText {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* Review Form */
+.reviewForm label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 8px;
+}
+
+.reviewForm input,
+.reviewForm textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 14px;
+    color: #333;
+    background-color: #fffaf6;
+    border: 1px solid #e5ded8;
+    border-radius: 7px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.reviewForm input:focus,
+.reviewForm textarea:focus {
+    border-color: #E25E3E;
+}
+
+.reviewForm textarea {
+    resize: vertical;
+}
+
+.reviewForm input::placeholder,
+.reviewForm textarea::placeholder {
+    color: #aaa;
+}
+
+/* Submit Button */
+.reviewSubmitBtn {
+    width: 100%;
+    padding: 12px;
+    background-color: #E25E3E;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.reviewSubmitBtn:hover {
+    background-color: #52D3D8;
+    color: #222;
+}
+
+.reviewSubmitBtn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.reviewSubmissionStatus {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.reviewSubmissionStatus.pending {
+    background: #f4f3e8;
+    color: #52635a;
+}
+
+.reviewSubmissionStatus.success {
+    background: #e8eee1;
+    color: #36553a;
+}
+
+.reviewSubmissionStatus.error {
+    background: #fff0e8;
+    color: #9f3c29;
+}
+
+/* Video */
+.aboutVideoBox {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #222;
+}
+
+.aboutVideoBox video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+/* Toast Notification */
+.aboutToast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 350px;
+    padding: 15px 18px;
+    background-color: #fff;
+    color: #333;
+    border-left: 4px solid #E25E3E;
+    border-radius: 8px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+    font-size: 14px;
+}
+
+.aboutToast button {
+    background: none;
+    border: none;
+    color: #777;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+
+    .aboutHeader {
+        padding: 40px 15px;
+    }
+
+    .aboutHeader h1 {
+        font-size: 28px;
+    }
+
+    .aboutHeader p {
+        font-size: 14px;
+    }
+
+    .aboutContainer {
+        padding-top: 35px;
+        padding-bottom: 45px;
+    }
+
+    .aboutStory {
+        margin-bottom: 40px;
+    }
+
+    .aboutStoryContent {
+        padding: 10px;
+    }
+
+    .aboutStoryContent h2 {
+        font-size: 25px;
+    }
+
+    .aboutLogo {
+        height: 220px;
+    }
+
+    .aboutCard {
+        padding: 22px;
+    }
+
+    .aboutCard h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .aboutHeader h1 {
+        font-size: 25px;
+    }
+
+    .aboutStoryContent h2 {
+        font-size: 23px;
+    }
+
+    .aboutLogo {
+        height: 190px;
+    }
+
+    .aboutCard {
+        padding: 18px;
+    }
+
+    .aboutToast {
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+        max-width: none;
+    }
+}
+
+.aboutVideoBox video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background-color: #000;
+}

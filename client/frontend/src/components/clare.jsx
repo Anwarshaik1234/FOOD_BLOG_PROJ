@@ -1,83 +1,121 @@
 import React from "react";
-import { Link } from 'react-router-dom';
-import './styles/chefs.css';
-import './styles/detailings.css';
-import Navbar from "./navbar";
-import imgs from "../images/food.webp";
+import Navbar from "./navbar.jsx";
+import Footer from "./footer.jsx";
+import BackLink from "./BackLink";
+import "./styles/chefs.css";
+import "./styles/detailings.css";
 
 function Clare() {
+
+    const dishes = [
+        {
+            name: "British and French Fusion",
+            description:
+                "Clare Smyth combines British and French culinary traditions to create refined dishes with distinctive flavors, elegant presentation, and modern cooking techniques."
+        },
+        {
+            name: "Seasonal and Locally Sourced Ingredients",
+            description:
+                "She prioritizes fresh, seasonal, and locally sourced ingredients to highlight natural flavors and create high-quality dining experiences."
+        }
+    ];
+
     return (
-        <div>
-            <Navbar/>
+        <div className="indianPage">
 
-            <br/>
+            <Navbar />
 
-            <div className="container">
-                <br/><br /><br />
-                <div className="row">
-                    <div className="col-lg-4">
-                        {/* <img src={imgs} alt="clare" className="img-fluid" /> */}
-                        <img src={`http://localhost:5000/details/file_1705227245190.jpg`} alt="clare" className="img-fluid" />
+            <header className="indianHeader">
+                <br /><br />
+                <h1>CLARE SMYTH</h1>
+                <p>
+                    Discover the culinary journey and refined cooking style
+                    of renowned British chef Clare Smyth.
+                </p>
+                <BackLink to="/chefs">Back to chefs</BackLink>
+            </header>
+
+            <main className="container indianContainer">
+
+                {/* About the Chef */}
+                <section className="recipeSection">
+
+                    <div className="recipeHeading">
+                        <span>01</span>
+                        <h2>About the Chef</h2>
                     </div>
-                    <div className="col-lg-8">
-                        <h2>Clare Smyth</h2>
-                        <p>
-                            Clare Smyth is an accomplished chef known for her culinary
-                            expertise and dedication to the art of fine dining. She has gained
-                            recognition for several notable achievements.
-                        </p>
-                    </div>
-                </div>
-            </div>
 
-            <br/>
+                    <div className="row align-items-center g-4">
 
-            <div className="container">
-                <div className="row">
-                    <div className="col-lg-12">
+                        <div className="col-lg-5">
+                            <img
+                                src={`${process.env.REACT_APP_API_URL}/details/file_1705227245190.jpg`}
+                                alt="Clare Smyth"
+                                className="recipeImage"
+                            />
+                        </div>
 
-                        <br/>
-                        <h2 className="heading">Signature Dishes</h2>
-                        <br/>
-                        <p>
-                            Yannick Alléno's culinary repertoire features an extensive range of
-                            French cuisine, with a particular focus on:
-                        </p>
+                        <div className="col-lg-7">
+                            <h3>Clare Smyth</h3>
 
-                        <br/>
-
-                        <ol>
-                            
-                            <li>
-                                <b>British and French Fusion: </b>  She blends British
-                                and French culinary traditions to create unique and exquisite dishes.
-                            </li>
-
-                            <br/>
-
-                            <li>
-                                <b>Seasonal and Locally-Sourced Ingredients: </b>  Clare
-                                prioritizes seasonal and locally-sourced ingredients to deliver the freshest flavors.
-                            </li>
-                            
-                            <br/>
-
-                        </ol>
+                            <p className="recipeDescription">
+                                Clare Smyth is an accomplished British chef
+                                known for her culinary expertise and dedication
+                                to fine dining. She is recognized for her
+                                innovative approach to modern cuisine, attention
+                                to detail, and commitment to using high-quality
+                                ingredients. Her cooking combines British
+                                culinary traditions with refined techniques
+                                and elegant presentation.
+                            </p>
+                        </div>
 
                     </div>
-                </div>
-            </div>
 
-            <footer className="bg-dark py-5 mt-5">
-                <div className="container text-light text-center">
-                    <p className="display-5 mb-3">Svaadisht</p>
-                    <small className="text-white-50">svaadisht@gmail.com</small>
-                    <br/>
-                    <small className="text-white-50">&copy; Copyright by Tech Mavericks. All right reserved.</small>
-                </div>
-            </footer>
+                </section>
+
+                {/* Signature Cooking Styles */}
+                <section className="recipeSection">
+
+                    <div className="recipeHeading">
+                        <span>02</span>
+                        <h2>Signature Cooking Styles</h2>
+                    </div>
+
+                    <p className="recipeDescription">
+                        Clare Smyth's culinary style focuses on combining
+                        British and French influences with seasonal
+                        ingredients and creative fine-dining techniques.
+                    </p>
+
+                    <div className="row g-4 recipeDetails">
+
+                        {dishes.map((dish, index) => (
+                            <div className="col-lg-4 col-md-6" key={dish.name}>
+                                <div className="recipeInfo h-100">
+
+                                    <h3>
+                                        0{index + 1}. {dish.name}
+                                    </h3>
+
+                                    <p className="recipeDescription">
+                                        {dish.description}
+                                    </p>
+
+                                </div>
+                            </div>
+                        ))}
+
+                    </div>
+
+                </section>
+
+            </main>
+
+            <Footer />
 
         </div>
-    )
+    );
 }
-export default Clare
+
+export default Clare;

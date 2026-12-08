@@ -1,46 +1,114 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@300;400;500;700&family=Poppins:wght@400;500;600&family=REM&display=swap');
+/* Chefs page */
 
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Lato', sans-serif;
-    font-family: 'Open Sans', sans-serif;
-    font-family: 'Poppins', sans-serif;
-    font-family: 'REM', sans-serif;
+.chefsSection {
+    padding: 50px 0 70px;
+    background-color: #fffaf6;
+    min-height: 80vh;
 }
 
-.cards:hover{
-    box-shadow:10px 25px 20px grey;
+/* Heading */
+
+.chefsHeading {
+    text-align: center;
+    margin-bottom: 40px;
 }
 
-.cards{
+.chefsHeading h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.chefsHeading p {
+    color: #777;
+    font-size: 16px;
+}
+
+/* Chef cards */
+
+.chefCard {
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
     background-color: #fff;
-    border-radius: 10px;
-    padding: 20px;
-    margin: 10px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: box-shadow 0.3s, transform 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.chefCard:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.13);
+}
+
+/* Images */
+
+.chefImage {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    transition: none;
+    transform: none;
+}
+
+/* Card content */
+
+.chefCard .card-body {
+    padding: 22px 18px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     text-align: center;
-    font-family: Arial, sans-serif;
+}
+
+.chefCard .card-title {
+    font-size: 21px;
+    font-weight: 600;
     color: #333;
+    margin-bottom: 12px;
 }
 
-.btn{
+.chefCard .card-text {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 68px;
+}
+
+/* View button */
+
+.chefBtn {
     background-color: #E25E3E;
-    padding: 10px 35px 10px 35px;
+    color: #fff;
+    padding: 9px 32px;
     border: none;
-    color: aliceblue;
+    border-radius: 7px;
+    margin-top: auto;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
 }
 
-.btn:hover{
+.chefBtn:hover {
     background-color: #52D3D8;
-    padding: 10px 35px 10px 35px;
-    border: none;
-    color: black;
+    color: #222;
 }
 
+/* Responsive design */
+
+@media (max-width: 576px) {
+    .chefsSection {
+        padding: 35px 0 50px;
+    }
+
+    .chefsHeading h1 {
+        font-size: 28px;
+    }
+
+    .chefsHeading p {
+        font-size: 14px;
+    }
+
+    .chefImage {
+        height: 200px;
+    }
+}

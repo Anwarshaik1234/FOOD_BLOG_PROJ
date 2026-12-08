@@ -1,65 +1,100 @@
 import React from "react";
-import Navbar from "./navbar";
+import Navbar from "./navbar.jsx";
+import Footer from "./footer.jsx";
 import { Link } from "react-router-dom";
-import './styles/detailings.css';
-
+import "./styles/detailings.css";
+import "./styles/admin.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 function Admin() {
-    return(
-        <div>
-            <Navbar/>
-            <br/><br/>
 
-            <center>
-                <h2 className="heading">Admin related Details</h2>
-            </center>
+    return (
+        <div className="adminPage">
 
-            <br/><br/>
+            <Navbar />
+            <br /><br />
+            {/* Page Header */}
+            <section className="adminHeader">
+                <h1>ADMIN PANEL</h1>
+                <p>Manage your Svaadisht website easily.</p>
+            </section>
 
-            <div className="container">
-                <p>
-                    Svaadisht is your gateway to the world of culinary delights. We are passionate about food, cooking,
-                    and sharing the joy of exploring different flavors and cuisines. 
-                    Our mission is to bring the art of cooking to your home and inspire you to create delicious meals. 
-                </p>
+            {/* Admin Content */}
+            <main className="container adminContainer">
 
-                <br/><br/>
+                {/* Introduction */}
+                <div className="adminIntro">
+                    <h2>Welcome to Svaadisht Admin</h2>
 
-                <div className="row">
-
-                    <div className="col-lg-6">
-                        <center>
-                            <h2 className="heading">Uploads</h2>
-                            <p>
-                                Upload files the dynamically which requires for the sites.
-                            </p>
-                            <br/><br/>
-                            <Link to='/upload'>
-                                <button className="btn">Upload files</button>
-                            </Link>
-                        </center>
-                    </div>
-                    <div className="col-lg-6">
-                        <center>
-                            <h2 className="heading">Reviews</h2>
-                            <br/>
-
-                            <p>
-                                Reviews are very cruical for anything. So for Svaadisht it requires the reviews of the viewers
-                                which helps us in future modifications for webpage.
-                            </p>
-
-                            <br/> <br/>
-
-                            <Link to='/views'>
-                                <button className="btn">Reviews</button>
-                            </Link>
-                        </center>
-                    </div>
+                    <p>
+                        Svaadisht is your gateway to the world of culinary delights.
+                        We are passionate about food, cooking, and sharing the joy
+                        of exploring different flavors and cuisines.
+                        Manage website images and customer reviews from this section.
+                    </p>
                 </div>
-            </div>
+
+                {/* Admin Options */}
+                <div className="row g-4">
+
+                    {/* Upload Card */}
+                    <div className="col-12 col-md-6">
+
+                        <div className="adminCard h-100">
+
+                            <div className="adminIcon">
+                                <i className="bi bi-cloud-arrow-up"></i>
+                            </div>
+
+                            <h3>Manage Uploads</h3>
+
+                            <p>
+                                Upload images and other required files
+                                to dynamically update the website content.
+                            </p>
+
+                            <Link to="/upload" className="adminBtn">
+                                Upload Files
+                                <i className="bi bi-arrow-right"></i>
+                            </Link>
+
+                        </div>
+
+                    </div>
+
+                    {/* Reviews Card */}
+                    <div className="col-12 col-md-6">
+
+                        <div className="adminCard h-100">
+
+                            <div className="adminIcon">
+                                <i className="bi bi-chat-square-text"></i>
+                            </div>
+
+                            <h3>Manage Reviews</h3>
+
+                            <p>
+                                View customer feedback and reviews to understand
+                                visitor experiences and improve the website.
+                            </p>
+
+                            <Link to="/views" className="adminBtn">
+                                View Reviews
+                                <i className="bi bi-arrow-right"></i>
+                            </Link>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+            <Footer />
 
         </div>
-    )
+    );
 }
-export default Admin
+
+export default Admin;

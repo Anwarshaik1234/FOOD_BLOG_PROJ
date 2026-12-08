@@ -1,48 +1,346 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@300;400;500;700&family=Poppins:wght@400;500;600&family=REM&display=swap');
-
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Lato', sans-serif;
-    font-family: 'Open Sans', sans-serif;
-    font-family: 'Poppins', sans-serif;
-    font-family: 'REM', sans-serif;
-}
-
-.heading:hover{
-    text-decoration: underline green;
-    cursor: pointer;
-}
-
-.btn{
+.btn {
     background-color: #E25E3E;
-    padding: 10px 25px 10px 25px;
+    color: #fff;
+    padding: 10px 25px;
     border: none;
-    color: aliceblue;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
 }
 
-.btn:hover{
+.btn:hover {
     background-color: #52D3D8;
-    padding: 10px 25px 10px 25px;
-    border: none;
-    color: black;
+    color: #222;
 }
 
-.button{
-    background-color: rgb(255, 45, 45);
-    color: aliceblue;
-    padding: 10px 25px 10px 25px;
+.button {
+    background-color: #E25E3E;
+    color: #fff;
+    padding: 10px 25px;
     border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.button:hover {
+    background-color: #52D3D8;
+    color: #222;
+}
+
+/* ==============================
+   INDIAN RECIPE PAGE
+================================= */
+
+.indianPage {
+    background-color: #fffaf6;
+    min-height: 100vh;
+}
+
+.indianHeader {
+    text-align: center;
+    padding: 65px 20px 45px;
+}
+
+.indianHeader h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #333;
+    letter-spacing: 2px;
+}
+
+.indianHeader p {
+    color: #777;
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+.contextBackLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+    padding: 9px 16px;
+    border: 1px solid rgba(33, 52, 44, 0.16);
+    border-radius: 999px;
+    background: rgba(255, 253, 248, 0.72);
+    color: #52635a;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.contextBackLink span {
+    color: #b94e35;
+    font-size: 17px;
+    transition: transform 180ms ease;
+}
+
+.contextBackLink:hover {
+    transform: translateX(-2px);
+    border-color: rgba(185, 78, 53, 0.4);
+    background: #fffdf8;
+    color: #9f3c29;
+}
+
+.contextBackLink:hover span {
+    transform: translateX(-3px);
+}
+
+.indianContainer {
+    padding-bottom: 50px;
+}
+
+/* ==============================
+   RECIPE SECTION
+================================= */
+
+.recipeSection {
+    background-color: #fff;
+    padding: 30px;
+    margin-bottom: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.recipeHeading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.recipeSection {
+    scroll-margin-top: 110px;
+}
+
+.recipeToolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin: -5px 0 24px;
+    padding: 14px 16px;
+    border: 1px solid rgba(33, 52, 44, 0.08);
+    border-radius: 14px;
+    background: linear-gradient(110deg, #f8f0df, #f0f3e9);
+}
+
+.recipeFacts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(75px, 1fr));
+    gap: clamp(12px, 3vw, 30px);
+    margin: 0;
+}
+
+.recipeFacts dt {
+    color: #7b8076;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.recipeFacts dd {
+    margin: 3px 0 0;
+    color: #263a32;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.recipeSaveControl {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.recipeSaveButton {
+    flex: 0 0 auto;
+    padding: 9px 16px;
+    border: 1px solid #b94e35;
+    border-radius: 999px;
+    background: #b94e35;
+    color: #fffdf8;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.recipeSaveButton:hover {
+    transform: translateY(-2px);
+    background: #9f3c29;
+    box-shadow: 0 7px 16px rgba(159, 60, 41, 0.2);
+}
+
+.recipeSaveButton[aria-pressed="true"] {
+    border-color: #637a4d;
+    background: #637a4d;
+}
+
+.recipeStorageError {
+    max-width: 190px;
+    color: #9f3c29;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.recipeHeading span {
+    color: #E25E3E;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.recipeHeading h2 {
+    color: #333;
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.recipeSection h3 {
+    color: #E25E3E;
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* ==============================
+   RECIPE IMAGES
+================================= */
+
+.recipeImage {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+/* ==============================
+   RECIPE DESCRIPTION
+================================= */
+
+.recipeDescription {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+/* ==============================
+   RECIPE DETAILS
+================================= */
+
+.recipeDetails {
+    margin-top: 30px;
+}
+
+.recipeInfo {
+    height: 100%;
+    background-color: #fffaf6;
+    padding: 25px;
     border-radius: 10px;
 }
 
-.button:hover{
-    background-color: #52D3D8;
-    color: black;
-    padding: 10px 25px 10px 25px;
-    border: none;
-    border-radius: 10px;
+.recipeInfo ul,
+.recipeInfo ol {
+    padding-left: 22px;
+    margin-bottom: 0;
 }
 
+.recipeInfo li {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.8;
+    padding-left: 5px;
+    margin-bottom: 8px;
+}
 
+/* ==============================
+   RECIPE VIDEO
+================================= */
+
+.recipeVideo {
+    margin-top: 35px;
+}
+
+.videoWrapper {
+    position: relative;
+    width: 100%;
+    max-width: 750px;
+    margin: 20px auto 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.videoWrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ==============================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 768px) {
+
+    .indianHeader {
+        padding: 40px 15px 30px;
+    }
+
+    .indianHeader h1 {
+        font-size: 28px;
+    }
+
+    .recipeSection {
+        padding: 20px;
+    }
+
+    .recipeToolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .recipeFacts {
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .recipeHeading h2 {
+        font-size: 23px;
+    }
+
+    .recipeImage {
+        height: 250px;
+    }
+
+    .recipeInfo {
+        padding: 20px;
+    }
+
+    .recipeDescription {
+        text-align: left;
+    }
+}
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 480px) {
+
+    .indianHeader h1 {
+        font-size: 25px;
+    }
+
+    .recipeSection {
+        padding: 15px;
+    }
+
+    .recipeImage {
+        height: 210px;
+    }
+}

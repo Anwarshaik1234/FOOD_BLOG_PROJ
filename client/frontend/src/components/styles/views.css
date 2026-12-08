@@ -1,0 +1,215 @@
+/* Main Page */
+.viewsPage {
+    min-height: 100vh;
+    background-color: #fffaf6;
+}
+
+/* Page Header */
+.viewsHeader {
+    text-align: center;
+    padding: 45px 20px;
+    background-color: #fff1e9;
+}
+
+.viewsHeader h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.viewsHeader p {
+    font-size: 15px;
+    color: #777;
+    margin-bottom: 0;
+}
+
+/* Main Container */
+.viewsContainer {
+    padding-top: 50px;
+    padding-bottom: 65px;
+}
+
+/* Table Card */
+.viewsCard {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+}
+
+/* Card Heading */
+.viewsCardHeading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.viewsCardHeading h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 7px;
+}
+
+.viewsCardHeading p {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 0;
+}
+
+/* Review Count */
+.reviewCount {
+    background-color: #fff1e9;
+    color: #E25E3E;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Reviews Table */
+.reviewsTable {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    vertical-align: middle;
+}
+
+/* Table Header */
+.reviewsTable thead th {
+    background-color: #E25E3E;
+    color: #fff;
+    padding: 16px 15px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    white-space: nowrap;
+}
+
+.reviewsTable thead th:first-child {
+    border-radius: 8px 0 0 0;
+}
+
+.reviewsTable thead th:last-child {
+    border-radius: 0 8px 0 0;
+}
+
+/* Table Body */
+.reviewsTable tbody td {
+    padding: 16px 15px;
+    font-size: 14px;
+    color: #555;
+    border-bottom: 1px solid #f1e7df;
+    background-color: #fff;
+}
+
+.reviewsTable tbody tr:nth-child(even) td {
+    background-color: #fffaf6;
+}
+
+.reviewsTable tbody tr:hover td {
+    background-color: #fff1e9;
+}
+
+/* Name */
+.reviewName {
+    font-weight: 600;
+    color: #333 !important;
+    white-space: nowrap;
+}
+
+/* Comments */
+.reviewComment {
+    min-width: 200px;
+    line-height: 1.6;
+}
+
+/* Delete Button */
+.deleteBtn {
+    background-color: #fff0ed;
+    color: #d94b35;
+    border: 1px solid #f4c5bb;
+    padding: 7px 17px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.deleteBtn:hover {
+    background-color: #d94b35;
+    color: #fff;
+}
+
+/* Loading / Empty Message */
+.tableMessage {
+    text-align: center;
+    padding: 35px !important;
+    color: #888 !important;
+    font-size: 15px !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+
+    .viewsHeader {
+        padding: 35px 15px;
+    }
+
+    .viewsHeader h1 {
+        font-size: 28px;
+    }
+
+    .viewsContainer {
+        padding-top: 30px;
+        padding-bottom: 40px;
+    }
+
+    .viewsCard {
+        padding: 20px;
+    }
+
+    .viewsCardHeading h2 {
+        font-size: 21px;
+    }
+
+    .reviewsTable thead th,
+    .reviewsTable tbody td {
+        padding: 12px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .viewsHeader h1 {
+        font-size: 24px;
+    }
+
+    .viewsHeader p {
+        font-size: 13px;
+    }
+
+    .viewsCard {
+        padding: 15px;
+    }
+
+    .viewsCardHeading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .reviewCount {
+        font-size: 12px;
+    }
+
+    .reviewsTable {
+        min-width: 650px;
+    }
+}

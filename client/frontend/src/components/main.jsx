@@ -1,56 +1,136 @@
 import React from "react";
-import Navbar from "./navbar";
 import { Link } from "react-router-dom";
-import './styles/detailings.css';
-import './styles/mainpage.css';
-// import main from '../images/biodiverse.avif';
-// import cuisine from '../images/International.jpg';
-// import chef from '../images/cooking.jpg';
+import Navbar from "./navbar";
+import "./styles/detailings.css";
+import "./styles/mainpage.css";
+import Footer from "./footer.jsx";
 
-function Main(){
-    return(
-        <div>
-            <Navbar/>
-            <div id="carouselExample" class="carousel slide">
-                <div class="carousel-inner">
-                    <div class="carousel-item carousel-image bg-img-1 active">
-                        {/* <img src={main} class="d-block w-100" alt="img1"/> */}
-                        <center> 
-                            <div className="col-xs-12 col-sm-6 col-md-8 col-centered set">
-                                <h2 className="fw-bold set-1">Explore Origin of Food</h2>
-                                <Link to='/home' className="edit"><button type="button" class="btn btn-primary">click</button></Link>
-                            </div>
-                        </center>
-                    </div>
-                    <div class="carousel-item carousel-image bg-img-2">
-                        {/* <img src={cuisine} class="d-block w-100" alt="img1"/> */}
-                        <center> 
-                            <div className="col-xs-12 col-sm-6 col-md-8 col-centered set">
-                                <h2 className="fw-bold set-2">Explore Cuisines</h2>
-                                <Link to='/cuisines' className="edit"><button type="button" class="btn btn-primary">click</button></Link>
-                            </div>
-                        </center>
-                    </div>
-                    <div class="carousel-item carousel-image bg-img-3">
-                        {/* <img src={chef} class="d-block w-100" alt="img1"/> */}
-                        <center> 
-                            <div className="col-xs-12 col-sm-6 col-md-8 col-centered set">
-                                <h2 className="fw-bold">Explore Chefs</h2>
-                                <Link to='/chefs' className="edit"><button type="button" class="btn btn-primary">click</button></Link>
-                            </div>
-                        </center>
-                    </div>
+function Main() {
+
+    const slides = [
+        {
+            title: "Discover the Origins of Food",
+            description: "Explore the stories, traditions, and history behind the food we enjoy.",
+            button: "Explore Food",
+            link: "/home",
+            image: "bg-img-1"
+        },
+        {
+            title: "Explore World Cuisines",
+            description: "Discover delicious dishes and unique flavors from around the world.",
+            button: "Explore Cuisines",
+            link: "/cuisines",
+            image: "bg-img-2"
+        },
+        {
+            title: "Meet Famous Chefs",
+            description: "Get inspired by renowned chefs and their signature culinary creations.",
+            button: "Explore Chefs",
+            link: "/chefs",
+            image: "bg-img-3"
+        }
+    ];
+
+    return (
+        <div className="mainPage">
+
+            <Navbar />
+
+            <div
+                id="mainCarousel"
+                className="carousel slide"
+                data-bs-ride="carousel"
+                data-bs-interval="4000"
+            >
+
+                {/* Carousel Indicators */}
+                <div className="carousel-indicators">
+                    {slides.map((slide, index) => (
+                        <button
+                            key={slide.title}
+                            type="button"
+                            data-bs-target="#mainCarousel"
+                            data-bs-slide-to={index}
+                            className={index === 0 ? "active" : ""}
+                            aria-current={index === 0 ? "true" : undefined}
+                            aria-label={`Slide ${index + 1}`}
+                        />
+                    ))}
                 </div>
-                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Previous</span>
+
+                {/* Carousel Slides */}
+                <div className="carousel-inner">
+
+                    {slides.map((slide, index) => (
+                        <div
+                            className={`carousel-item carousel-image ${slide.image} ${
+                                index === 0 ? "active" : ""
+                            }`}
+                            key={slide.title}
+                        >
+
+                            <div className="carousel-overlay">
+
+                                <div className="carousel-content">
+
+                                    <span className="carousel-subtitle">
+                                        SVAADISHT FOOD FESTIVAL
+                                    </span>
+
+                                    <h1>{slide.title}</h1>
+
+                                    <p>{slide.description}</p>
+
+                                    <Link
+                                        to={slide.link}
+                                        className="carousel-btn"
+                                    >
+                                        {slide.button}
+                                        <span className="carousel-arrow">→</span>
+                                    </Link>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    ))}
+
+                </div>
+
+                {/* Previous Button */}
+                <button
+                    className="carousel-control-prev"
+                    type="button"
+                    data-bs-target="#mainCarousel"
+                    data-bs-slide="prev"
+                    aria-label="Previous slide"
+                >
+                    <span
+                        className="carousel-control-prev-icon"
+                        aria-hidden="true"
+                    />
                 </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Next</span>
+
+                {/* Next Button */}
+                <button
+                    className="carousel-control-next"
+                    type="button"
+                    data-bs-target="#mainCarousel"
+                    data-bs-slide="next"
+                    aria-label="Next slide"
+                >
+                    <span
+                        className="carousel-control-next-icon"
+                        aria-hidden="true"
+                    />
                 </button>
+
             </div>
+
+            <Footer/>
         </div>
-    )
+    );
 }
-export default Main
+
+export default Main;

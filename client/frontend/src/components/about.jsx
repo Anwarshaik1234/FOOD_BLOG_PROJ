@@ -1,123 +1,327 @@
-import React from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Navbar from "./navbar";
-import './styles/detailings.css';
-import logo from '../images/1.png';
-import video from '../images/video.mp4';
+import Footer from "./footer.jsx";
+import logo from "../images/1.png";
+import video from "../images/video.mp4";
 import axios from "axios";
-import {useState} from "react";
+import "./styles/about.css";
 
-const Reviewform = () => {
-    const [revForm, setRevForm] = useState({
-        'name':'',
-        'email':'',
-        'comments':''
-    })
+// Toast Message
+const Toast = ({ message, onClose }) => {
+    useEffect(() => {
+        const timer = setTimeout(onClose, 4000);
+        return () => clearTimeout(timer);
+    }, [onClose]);
 
-    const formSubmit =(e)=>{
+    return (
+        <div className="aboutToast">
+            <span>{message}</span>
+            <button onClick={onClose} aria-label="Close notification">
+                &times;
+            </button>
+        </div>
+    );
+};
+
+// Review Form
+const ReviewForm = () => {
+    const [form, setForm] = useState({
+        name: "",
+        email: "",
+        comments: ""
+    });
+
+    const [loading, setLoading] = useState(false);
+    const [reviewSubmitted, setReviewSubmitted] = useState(false);
+    const [toast, setToast] = useState(null);
+    const [submissionStatus, setSubmissionStatus] = useState(null);
+
+    const closeToast = useCallback(() => {
+        setToast(null);
+    }, []);
+
+    const handleChange = (e) => {
+        setForm({
+            ...form,
+            [e.target.name]: e.target.value
+        });
+        setReviewSubmitted(false);
+        setSubmissionStatus(null);
+    };
+
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log(revForm)
-        axios.post("http://localhost:5000/addsubmit",{revForm})
-        .then((res)=>alert(res.data.msg))
-        window.location.reload()
-    }
 
-    return(
-        <div>
-            <form onSubmit={formSubmit} action="post" className="needs-validation" noValidate>
+        const name = form.name.trim();
+        const email = form.email.trim();
+        const comments = form.comments.trim();
+
+        if (!name || !email || !comments) {
+            setToast("Please fill in all fields.");
+            return;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+            setToast("Please enter a valid email address.");
+            return;
+        }
+
+        const apiUrl = process.env.REACT_APP_REVIEW_API_URL
+            || (process.env.NODE_ENV === "development"
+                ? "http://localhost:5000"
+                : process.env.REACT_APP_API_URL);
+
+        if (!apiUrl) {
+            const message = "The review service is not configured. Please try again later.";
+            setSubmissionStatus({ type: "error", message });
+            setToast(message);
+            return;
+        }
+
+        setLoading(true);
+        setSubmissionStatus({ type: "pending", message: "Submitting your review..." });
+
+        try {
+            const res = await axios.post(
+                `${apiUrl.replace(/\/+$/, "")}/addsubmit`,
+                { name, email, comments },
+                { timeout: 30000 }
+            );
+            const message = res.data.emailSent === true
+                ? "Thanks for your review!"
+                : res.data.msg || "Your review was submitted.";
+
+            setReviewSubmitted(res.data.success === true || res.status === 201);
+            setToast(message);
+            setSubmissionStatus({
+                type: res.data.emailSent === false ? "error" : "success",
+                message,
+            });
+            setForm({ name: "", email: "", comments: "" });
+        } catch (err) {
+            const message = err.code === "ECONNABORTED"
+                ? "The request timed out. Please check the review status before submitting again."
+                : err.response?.data?.msg || "Could not submit your review. Please try again.";
+
+            setToast(message);
+            setSubmissionStatus({ type: "error", message });
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <>
+            <form className="reviewForm" onSubmit={handleSubmit}>
+
                 <div className="mb-3">
-                    <label htmlFor="name">Name</label>
-                    <input type="text" name="name" className="form-control" id="name" 
-                    onChange={(e)=> setRevForm({...revForm,name:e.target.value})} required/>
-                    <div className="invalid-feedback">
-                        Please provide a valid name.
-                    </div>
+                    <label htmlFor="reviewName">Your Name</label>
+                    <input
+                        id="reviewName"
+                        name="name"
+                        type="text"
+                        placeholder="Enter your name"
+                        value={form.name}
+                        onChange={handleChange}
+                        required
+                        minLength={2}
+                        maxLength={50}
+                    />
                 </div>
 
                 <div className="mb-3">
-                    <label htmlFor="email">Email</label>
-                        <input type="text" name="email" className="form-control" id="email" 
-                        onChange={(e)=> setRevForm({...revForm,email:e.target.value})} required/>
-                        <div className="invalid-feedback">
-                            Please provide a valid email.
-                        </div>
+                    <label htmlFor="reviewEmail">Email Address</label>
+                    <input
+                        id="reviewEmail"
+                        name="email"
+                        type="email"
+                        placeholder="Enter your email"
+                        value={form.email}
+                        onChange={handleChange}
+                        required
+                        maxLength={254}
+                    />
                 </div>
-    
+
                 <div className="mb-3">
-                    <label htmlFor="comments">Review</label>
-                    <textarea type="text" rows={8} cols={70} name="comments" className="form-control" id="comments"
-                    onChange={(e)=> setRevForm({...revForm,comments:e.target.value})} required/>
-                    <div className="invalid-feedback">
-                        Please provide a valid review.
-                    </div>
+                    <label htmlFor="reviewComments">Your Review</label>
+                    <textarea
+                        id="reviewComments"
+                        name="comments"
+                        rows="5"
+                        placeholder="Share your experience with us..."
+                        value={form.comments}
+                        onChange={handleChange}
+                        required
+                        minLength={3}
+                        maxLength={1000}
+                    />
                 </div>
 
-                <br/>
+                <button
+                    type="submit"
+                    className="reviewSubmitBtn"
+                    disabled={loading || reviewSubmitted}
+                >
+                    {reviewSubmitted ? "Thanks for your review" : loading ? "Submitting..." : "Submit Review"}
+                </button>
 
-                <button className="btn btn-primary" type="submit">Submit</button>
+                {submissionStatus && (
+                    <p
+                        className={`reviewSubmissionStatus ${submissionStatus.type}`}
+                        role={submissionStatus.type === "error" ? "alert" : "status"}
+                        aria-live="polite"
+                    >
+                        {submissionStatus.message}
+                    </p>
+                )}
             </form>
-        </div>
-    ) 
-}  
 
+            {toast && (
+                <Toast
+                    message={toast}
+                    onClose={closeToast}
+                />
+            )}
+        </>
+    );
+};
+
+// About Page
 function About() {
-    return(
-        <div>
-            <Navbar/>
-            <br/>
-            <h1 className="text-center heading">ABOUT US</h1>
-            <br/>
-            <div className="container">
-                <div className="row">
-                    <div className="col-lg-8">
-                        <h2>About Svaadisht</h2>
-                        <p>
-                            Svaadisht is your gateway to the world of culinary delights. We are passionate about food, cooking,
-                            and sharing the joy of exploring different flavors and cuisines. 
-                            Our mission is to bring the art of cooking to your home and inspire you to create delicious meals.
 
-                            <br/>
+    return (
+        <div className="aboutPage">
 
-                            Whether you're an experienced chef or just starting your culinary journey, Svaadisht has something for everyone. 
-                            From mouthwatering recipes to insights from renowned chefs, you'll find a treasure trove of food-related content here.
-                        </p>
+            <Navbar />
+
+            {/* Page Heading */}
+            <section className="aboutHeader">
+              <br /><br />
+                <h1>ABOUT SVAADISHT</h1>
+                <p>
+                    Bringing the joy of food and flavors closer to you.
+                </p>
+            </section>
+
+            <main className="container aboutContainer">
+
+                {/* Our Story */}
+                <section className="aboutStory">
+
+                    <div className="row align-items-center g-4">
+
+                        <div className="col-md-6">
+                            <div className="aboutStoryContent">
+                                <span className="aboutLabel">OUR STORY</span>
+
+                                <h2>
+                                    A World of Flavors, One Destination
+                                </h2>
+
+                                <p>
+                                    Svaadisht is your gateway to the world of
+                                    culinary delights. We are passionate about
+                                    food and bringing people closer to different
+                                    cuisines, recipes, and cooking traditions.
+                                </p>
+
+                                <p>
+                                    From traditional favorites to international
+                                    delicacies, our goal is to make exploring
+                                    food simple, enjoyable, and inspiring.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="col-md-6 text-center">
+                            <div className="aboutLogoBox">
+                                <img
+                                    src={logo}
+                                    alt="Svaadisht Logo"
+                                    className="aboutLogo"
+                                />
+                            </div>
+                        </div>
+
                     </div>
-                    <div className="col-lg-4">
-                        <img src={logo} alt="logo" className="img-fluid"/>
+
+                </section>
+
+                {/* Review and Video */}
+                <section className="aboutFeatures">
+
+                    <div className="row g-4">
+
+                        {/* Review Form */}
+                        <div className="col-lg-6">
+
+                            <div className="aboutCard h-100">
+
+                                <span className="aboutLabel">
+                                    YOUR FEEDBACK
+                                </span>
+
+                                <h2>Leave a Review</h2>
+
+                                <p className="aboutCardText">
+                                    We would love to hear from you. Share your
+                                    thoughts and help us improve your experience.
+                                </p>
+
+                                <ReviewForm />
+
+                            </div>
+
+                        </div>
+
+                        {/* Video Section */}
+                        <div className="col-lg-6">
+
+                            <div className="aboutCard h-100">
+
+                                <span className="aboutLabel">
+                                    GET TO KNOW US
+                                </span>
+
+                                <h2>Watch Our Story</h2>
+
+                                <p className="aboutCardText">
+                                    Take a look at our world of food, flavors,
+                                    and culinary inspiration.
+                                </p>
+
+                                <div className="aboutVideoBox">
+                                    <video
+                                        autoPlay
+                                        loop
+                                        muted
+                                        controls
+                                        playsInline
+                                    >
+                                        <source
+                                            src={video}
+                                            type="video/mp4"
+                                        />
+                                        Your browser does not support video playback.
+                                    </video>
+                                </div>
+
+                            </div>
+
+                        </div>
+
                     </div>
-                </div>
-            </div>
 
-            <br/><br/><br/>
+                </section>
 
-            <div className="container">
-                <div className="row">
-                    <div className="col-lg-6">
-                        <h2>Review Form</h2>
-                        <br/>
-                        <Reviewform/>
-                    </div>
+            </main>
 
-                    <div className="col-lg-6">
-                        <h2>Video On Svaadisht</h2>
-                        <br/>
-                        <video loop autoPlay width="100%" height="40%" controls>
-                            <source src={video} type="video/mp4" />
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-                </div>
-            </div>
+            <Footer />
 
-            <footer className="bg-dark py-5 mt-5">
-                <div className="container text-light text-center">
-                    <p className="display-5 mb-3">Svaadisht</p>
-                    <small className="text-white-50">svaadisht@gmail.com</small>
-                    <br/>
-                    <small className="text-white-50">&copy; Copyright by Tech Mavericks. All right reserved.</small>
-                </div>
-            </footer>
-            
         </div>
-    )
+    );
 }
-export default About
+
+export default About;

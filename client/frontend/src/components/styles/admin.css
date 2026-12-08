@@ -1,0 +1,178 @@
+/* Admin Page */
+.adminPage {
+    min-height: 100vh;
+    background-color: #fffaf6;
+}
+
+/* Page Header */
+.adminHeader {
+    text-align: center;
+    padding: 45px 20px;
+    background-color: #fff1e9;
+}
+
+.adminHeader h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.adminHeader p {
+    font-size: 15px;
+    color: #777;
+    margin-bottom: 0;
+}
+
+/* Main Container */
+.adminContainer {
+    padding-top: 50px;
+    padding-bottom: 65px;
+}
+
+/* Introduction */
+.adminIntro {
+    max-width: 850px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.adminIntro h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.adminIntro p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #777;
+}
+
+/* Admin Cards */
+.adminCard {
+    padding: 40px 30px;
+    text-align: center;
+    background-color: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.adminCard:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Card Icons */
+.adminIcon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff1e9;
+    color: #E25E3E;
+    border-radius: 50%;
+    font-size: 34px;
+}
+
+/* Card Content */
+.adminCard h3 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.adminCard p {
+    min-height: 75px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* Admin Button */
+.adminBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 11px 25px;
+    background-color: #E25E3E;
+    color: #fff;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.adminBtn:hover {
+    background-color: #52D3D8;
+    color: #222;
+}
+
+.adminBtn i {
+    transition: transform 0.3s ease;
+}
+
+.adminBtn:hover i {
+    transform: translateX(5px);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+
+    .adminHeader {
+        padding: 35px 15px;
+    }
+
+    .adminHeader h1 {
+        font-size: 28px;
+    }
+
+    .adminContainer {
+        padding-top: 35px;
+        padding-bottom: 45px;
+    }
+
+    .adminIntro h2 {
+        font-size: 23px;
+    }
+
+    .adminCard {
+        padding: 30px 22px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+
+    .adminHeader h1 {
+        font-size: 25px;
+    }
+
+    .adminHeader p {
+        font-size: 13px;
+    }
+
+    .adminIntro h2 {
+        font-size: 21px;
+    }
+
+    .adminIntro p {
+        font-size: 14px;
+    }
+
+    .adminCard h3 {
+        font-size: 21px;
+    }
+
+    .adminCard p {
+        min-height: auto;
+    }
+}

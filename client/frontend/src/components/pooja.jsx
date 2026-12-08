@@ -1,89 +1,126 @@
 import React from "react";
-import { Link } from 'react-router-dom';
-import './styles/chefs.css';
-import './styles/detailings.css';
-import Navbar from "./navbar";
-// import imgs from "../images/food.webp";
+import Navbar from "./navbar.jsx";
+import Footer from "./footer.jsx";
+import BackLink from "./BackLink";
+import "./styles/chefs.css";
+import "./styles/detailings.css";
 
 function Pooja() {
+
+    const dishes = [
+        {
+            name: "Macarons",
+            description:
+                "Pooja Dhingra is renowned for her macarons, featuring a delicate outer shell, soft texture, and a wide variety of delicious flavors."
+        },
+        {
+            name: "Cupcakes",
+            description:
+                "Cupcakes are another specialty of her patisserie, available in different flavors, creative designs, and attractive decorations."
+        },
+        {
+            name: "Classic Desserts",
+            description:
+                "She is known for creating classic desserts such as tarts, éclairs, and other baked treats, often adding her own creative touch."
+        }
+    ];
+
     return (
-        <div>
-            <Navbar/>
+        <div className="indianPage">
 
-            <br/>
+            <Navbar />
 
-            <div className="container">
-                <br/><br /><br />
-                <div className="row">
-                    <div className="col-lg-4">
-                        {/* <img src={imgs} alt="pooja" className="img-fluid" /> */}
-                        <img src={`http://localhost:5000/details/file_1705229924818.webp`} alt="pooja" className="img-fluid" />
+            <header className="indianHeader">
+                <br /><br />
+                <h1>POOJA DHINGRA</h1>
+                <p>
+                    Explore the world of baking and desserts through the
+                    creations of celebrated Indian pastry chef Pooja Dhingra.
+                </p>
+                <BackLink to="/chefs">Back to chefs</BackLink>
+            </header>
+
+            <main className="container indianContainer">
+
+                {/* About the Chef */}
+                <section className="recipeSection">
+
+                    <div className="recipeHeading">
+                        <span>01</span>
+                        <h2>About the Chef</h2>
                     </div>
-                    <div className="col-lg-8">
-                        <h2>Pooja Dhingra</h2>
-                        <p>
-                            Pooja Dhingra is a celebrated pastry chef and entrepreneur known for her
-                            contribution to the world of baking and desserts in India. She is the
-                            founder of Le15 Patisserie, a popular chain of patisseries in India.
-                            Pooja is credited with revolutionizing the dessert scene in the country.
-                        </p>
-                    </div>
-                </div>
-            </div>
 
-            <br/>
+                    <div className="row align-items-center g-4">
 
-            <div className="container">
-                <div className="row">
-                    <div className="col-lg-12">
+                        <div className="col-lg-5">
+                            <img
+                                src={`${process.env.REACT_APP_API_URL}/details/file_1705229924818.webp`}
+                                alt="Pooja Dhingra"
+                                className="recipeImage"
+                            />
+                        </div>
 
-                        <br/>
-                        <h2 className="heading">Signature Dishes</h2>
-                        <br/>
-                        <p>
-                            Pooja Dhingra's culinary expertise revolves around baking and creating
-                            delightful desserts. She has a particular fondness for:
-                        </p>
+                        <div className="col-lg-7">
+                            <h3>Pooja Dhingra</h3>
 
-                        <br/>
-
-                        <ol>
-                            
-                            <li>
-                                <b>Macarons: </b>  Pooja is renowned for her macarons,
-                                known for their perfect texture and a wide range of flavors.
-                            </li>
-
-                            <br/>
-
-                            <li>
-                                <b>Cupcakes: </b> Cupcakes are another specialty of
-                                Pooja's patisseries, offered in various flavors and designs.
-                            </li>
-
-                            <br/>
-
-                            <li>
-                                <b>Classic Desserts: </b> She excels at creating classic
-                                desserts like tarts, éclairs, and more, often with a unique twist.
-                            </li>
-
-                        </ol>
+                            <p className="recipeDescription">
+                                Pooja Dhingra is a celebrated Indian pastry
+                                chef and entrepreneur known for her
+                                contribution to baking and desserts. She is
+                                the founder of Le15 Patisserie, a popular
+                                patisserie brand in India. Through her
+                                creativity and expertise, she has helped
+                                introduce modern French-inspired desserts
+                                to Indian audiences.
+                            </p>
+                        </div>
 
                     </div>
-                </div>
-            </div>
 
-            <footer className="bg-dark py-5 mt-5">
-                <div className="container text-light text-center">
-                    <p className="display-5 mb-3">Svaadisht</p>
-                    <small className="text-white-50">svaadisht@gmail.com</small>
-                    <br/>
-                    <small className="text-white-50">&copy; Copyright by Tech Mavericks. All right reserved.</small>
-                </div>
-            </footer>
+                </section>
+
+                {/* Signature Dishes */}
+                <section className="recipeSection">
+
+                    <div className="recipeHeading">
+                        <span>02</span>
+                        <h2>Signature Desserts</h2>
+                    </div>
+
+                    <p className="recipeDescription">
+                        Pooja Dhingra specializes in baking and creating
+                        delightful desserts, combining classic techniques
+                        with creative flavors and presentation.
+                    </p>
+
+                    <div className="row g-4 recipeDetails">
+
+                        {dishes.map((dish, index) => (
+                            <div className="col-lg-4 col-md-6" key={dish.name}>
+                                <div className="recipeInfo h-100">
+
+                                    <h3>
+                                        0{index + 1}. {dish.name}
+                                    </h3>
+
+                                    <p className="recipeDescription">
+                                        {dish.description}
+                                    </p>
+
+                                </div>
+                            </div>
+                        ))}
+
+                    </div>
+
+                </section>
+
+            </main>
+
+            <Footer />
 
         </div>
-    )
+    );
 }
-export default Pooja
+
+export default Pooja;
